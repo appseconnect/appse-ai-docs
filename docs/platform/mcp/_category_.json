@@ -1,9 +1,9 @@
 {
-  "label": "appse ai MCP",
+  "label": "MCP Server",
   "position": 3,
   "link": {
     "type": "generated-index",
-    "title": "appse ai MCP",
+    "title": "MCP (appse ai)",
     "description": "Use appse ai from your own AI client. Browse apps, build workflows and check runs under your own login and role.",
     "slug": "/platform/mcp/"
   }
