@@ -2,7 +2,7 @@
 title: Access, Limits and Troubleshooting
 slug: /platform/mcp/access-and-limits
 sidebar_position: 5
-description: How sign-in, roles, organizations and data access work in appse ai MCP, the request limit, and fixes for common problems.
+description: How sign-in, roles, organizations and data access work in appse ai MCP, and fixes for common problems.
 ---
 
 appse ai MCP follows the same access rules as the appse ai product. There is one set of permissions to think about.
@@ -13,7 +13,6 @@ appse ai MCP follows the same access rules as the appse ai product. There is one
 
 - You sign in through the browser with your own appse ai account.
 - No API key or token is pasted or stored in your AI client's settings.
-- Connecting and listing the tools work without a sign-in. Using a tool needs one.
 
 ---
 
@@ -25,7 +24,6 @@ appse ai MCP follows the same access rules as the appse ai product. There is one
 | **Editor** | Everything a Viewer can do, plus create and save workflows |
 | **Owner** | Everything an Editor can do |
 
-- A role change applies on your next request. You do not need to sign in again.
 - When a member is removed or suspended, their next request is refused.
 
 ---
@@ -55,12 +53,6 @@ Real run data can include personal or business data, which may fall under GDPR o
 
 ---
 
-## Request limit
-
-Each person can make up to 120 requests a minute. Above that, the request is refused with a short wait and a "try again" message.
-
----
-
 ## Troubleshooting
 
 | Problem | Cause | Fix |
@@ -70,7 +62,6 @@ Each person can make up to 120 requests a minute. Above that, the request is ref
 | The refusal says the request "needs an organization and you are an active member of more than one" | You belong to several organizations | Name one of the listed organizations and repeat the command |
 | A save is refused | Your role is Viewer | Ask an organization owner to change your role |
 | Every request is refused | Your membership was removed or suspended | Ask an organization owner to check your membership |
-| "Try again" after many requests | You passed the request limit | Wait for the time shown, then repeat |
 | `get_node_data` returns no values | Your organization has turned off real run data | Ask an organization owner, or open the run in appse ai |
 | An operation is "not found" | The code is misspelt | Check the code with `list_operations` |
 | The sign-in page appears again | The earlier sign-in can no longer be renewed | Sign in once more |
@@ -79,4 +70,4 @@ Each person can make up to 120 requests a minute. Above that, the request is ref
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

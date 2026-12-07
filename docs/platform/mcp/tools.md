@@ -53,7 +53,7 @@ Browse what appse ai can connect to. No organization is needed.
 
 - `status` is `failed` or `success`. Dates use the ISO-8601 format, for example `2026-11-30`.
 - `list_executions` returns 10 runs per page by default.
-- `find_runs_by_record` matches the whole term, in any letter case, so `10045` finds `SO-10045` but not `100450`. It returns the run, the step, the time and a link, not the record itself.
+- `find_runs_by_record` matches whole words, in any letter case, so `10045` finds `SO-10045` but not `100450`. It returns the run, the step, the time and a link, not the record itself.
 - `get_execution_summary` shows numbers only. The values inside your records are hidden.
 - `get_node_data` works only when your organization allows it. Credential-like fields are always removed, and large payloads are cut short. See [Real run data](./access-and-limits.md#real-run-data).
 - p95 is the time that 95 out of 100 runs finish within.
