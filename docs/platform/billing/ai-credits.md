@@ -74,4 +74,4 @@ Credits are always drawn in the following order:
 
 ## Support
 
-If you have questions about your AI Credits or billing, reach out to our support team at [hello@appse.ai](mailto:hello@appse.ai)
+If you have questions about your AI Credits or billing, reach out to our support team at [support@appseconnect.com](mailto:support@appseconnect.com)

@@ -113,4 +113,4 @@ Here is the list of available actions in Pipedrive:
 
 ## Support
 
-Need help? Contact our support team at [hello@appse.ai](mailto:hello@appse.ai)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)

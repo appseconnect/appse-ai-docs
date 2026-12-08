@@ -166,4 +166,4 @@ Use these True and False outputs to connect different downstream nodes, dependin
 
 ## Support
 
-Need help? Contact the support team at [support@appse.ai](mailto:support@appse.ai)
+Need help? Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com)

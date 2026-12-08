@@ -240,4 +240,4 @@ Here is a list of the available actions for Zoho POS:
 
 ## Support
 
-Need help? Contact our support team at [support@appse.ai](mailto:support@appse.ai)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)

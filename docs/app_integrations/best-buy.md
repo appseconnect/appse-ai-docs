@@ -162,4 +162,4 @@ Plan your workflows to stay within these limits. Consider implementing caching s
 
 ## Support
 
-If you encounter any issues setting up your Best Buy credential or using Best Buy nodes in Appse.ai workflows, please contact our support team or refer to our community forums for assistance.
+If you encounter any issues setting up your Best Buy credential or using Best Buy nodes in appse ai workflows, contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

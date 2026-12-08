@@ -375,7 +375,7 @@ An error response that contains **Connection ID required** also means the gatewa
 If the connector is still **Offline** after the restart:
 
 1. Check the agent logs in `C:\Program Files\appse ai\On-premise agent\logs` for connection errors.
-2. Contact [support@appse.ai](mailto:support@appse.ai). Include the connector name, the result of the gateway test above, and the latest log file.
+2. Contact [support@appseconnect.com](mailto:support@appseconnect.com). Include the connector name, the result of the gateway test above, and the latest log file.
 
 ---
 
@@ -389,4 +389,4 @@ If the connector is still **Offline** after the restart:
 
 ## Support
 
-Need help? Contact our support team at [support@appse.ai](mailto:support@appse.ai)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)

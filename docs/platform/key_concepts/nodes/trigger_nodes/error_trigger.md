@@ -164,4 +164,4 @@ The payload includes the failed record (`actualData`) and the inputs from earlie
 ---
 
 ## Support
-If you’re unsure about any field or face connection issues, reach out to our support team at [support@appse.ai](mailto:support@appse.ai)
+If you’re unsure about any field or face connection issues, reach out to our support team at [support@appseconnect.com](mailto:support@appseconnect.com)

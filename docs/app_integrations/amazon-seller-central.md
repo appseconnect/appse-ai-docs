@@ -175,4 +175,4 @@ All triggers below are **polling-based** — appse ai periodically checks Amazon
 
 ## Support
 
-Need help? Contact our support team at [support@appse.ai](mailto:support@appse.ai)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)

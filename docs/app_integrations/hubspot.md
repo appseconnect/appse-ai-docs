@@ -376,4 +376,4 @@ Here is a list of the available actions and triggers for HubSpot:
 
 ## Support
 
-Need help? Contact our support team at support@appse.ai
+Need help? Contact our support team at support@appseconnect.com

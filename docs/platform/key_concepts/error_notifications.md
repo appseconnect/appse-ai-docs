@@ -119,4 +119,4 @@ Digest workflows do not count against your plan's active-workflow allowance. Onl
 ---
 
 ## Support
-If you’re unsure about any field or face connection issues, reach out to our support team at [support@appse.ai](mailto:support@appse.ai)
+If you’re unsure about any field or face connection issues, reach out to our support team at [support@appseconnect.com](mailto:support@appseconnect.com)

@@ -55,7 +55,7 @@ Extra flows are priced at **$30 per flow per month**, billed annually at **$360 
 - **From next renewal**: The extra flows are permanently added to your plan and billed as part of your annual subscription going forward.
 
 :::info
-Unlike AI Credit packs, extra flows are a **recurring add-on** — not a one-time purchase. Once bought, they are included in your plan at every renewal. To remove extra flows before your next renewal, contact our support team at [hello@appse.ai](mailto:hello@appse.ai).
+Unlike AI Credit packs, extra flows are a **recurring add-on** — not a one-time purchase. Once bought, they are included in your plan at every renewal. To remove extra flows before your next renewal, contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).
 :::
 
 ### How to Buy Extra Flows
@@ -72,4 +72,4 @@ Unlike AI Credit packs, extra flows are a **recurring add-on** — not a one-tim
 
 ## Support
 
-If you have questions about your flow limits or billing, reach out to our support team at [hello@appse.ai](mailto:hello@appse.ai)
+If you have questions about your flow limits or billing, reach out to our support team at [support@appseconnect.com](mailto:support@appseconnect.com)

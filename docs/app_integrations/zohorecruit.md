@@ -250,4 +250,4 @@ If validation fails, an error message will be displayed so you can correct the c
 
 ## Support
 
-Need help? Contact our support team at hello@appse.ai
+Need help? Contact our support team at support@appseconnect.com

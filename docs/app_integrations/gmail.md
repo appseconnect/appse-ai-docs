@@ -418,6 +418,6 @@ After clicking **Save & Authorize**, a Google authorization popup will appear.
 
 ## Support
 
-Need help? Contact our support team at hello@appse.ai
+Need help? Contact our support team at support@appseconnect.com
 
 ---

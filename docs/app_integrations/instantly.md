@@ -66,4 +66,4 @@ Here is a list of the available actions and triggers for Instantly:
 
 ## Need Help?
 
-If you need assistance setting up webhooks, reach out to our support team at [hello@appse.ai](mailto:hello@appse.ai)
+If you need assistance setting up webhooks, reach out to our support team at [support@appseconnect.com](mailto:support@appseconnect.com)

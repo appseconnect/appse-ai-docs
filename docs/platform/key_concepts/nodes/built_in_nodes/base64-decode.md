@@ -127,4 +127,4 @@ The output displays the decoded image text/content in JSON format, which you can
 
 ## Support
 
-Need help? Contact our support team at [hello@appse.ai](mailto:hello@appse.ai)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)

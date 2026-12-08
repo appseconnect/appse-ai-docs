@@ -111,4 +111,4 @@ Here is a list of the available actions and triggers for Outlook:
 
 ## Support
 
-Need help? Contact our support team at hello@appse.ai
+Need help? Contact our support team at support@appseconnect.com

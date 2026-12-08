@@ -202,4 +202,4 @@ Here is the list of available actions for Zoho Projects:
 
 ## Need Help?
 
-If you're unsure about any field or face connection issues, reach out to our support team at [support@appse.ai](mailto:support@appse.ai)
+If you're unsure about any field or face connection issues, reach out to our support team at [support@appseconnect.com](mailto:support@appseconnect.com)

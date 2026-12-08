@@ -188,4 +188,4 @@ Ensure your Square OAuth scopes include the permissions required for each action
 
 ## Support
 
-Need help? Contact the support team at [support@appse.ai](mailto:support@appse.ai)
+Need help? Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com)
