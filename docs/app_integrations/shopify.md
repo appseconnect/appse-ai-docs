@@ -325,6 +325,10 @@ If you followed all the steps correctly, your credential will be connected succe
 
 Every application has a pre-defined set of triggers and actions that allow users to perform application-specific activities within the platform. Here is the current Shopify action set available in the platform.
 
+:::note
+Shopify B2B triggers and actions, such as those for companies, company contacts, company locations, catalogs, and price lists, need a store on the Shopify Basic, Grow, Advanced, or Plus plan. They are not available on the Starter or Retail plans.
+:::
+
 <Tabs>
 
 <TabItem value="triggers" label="Triggers" default>
@@ -896,7 +900,7 @@ The configuration fields are the same for all triggers — refer to the screensh
                     "address": {
                       "address1": "California",
                       "address2": "APT",
-                      "city": "California",
+                      "city": "Los Angeles",
                       "province": "California",
                       "country": "United States",
                       "zip": "00029"
@@ -1008,7 +1012,7 @@ The configuration fields are the same for all triggers — refer to the screensh
                     "address": {
                       "address1": "California",
                       "address2": "APT",
-                      "city": "California",
+                      "city": "Los Angeles",
                       "province": "California",
                       "country": "United States",
                       "zip": "00029"
@@ -1079,8 +1083,8 @@ The configuration fields are the same for all triggers — refer to the screensh
   {
     "billingAddress": {
       "id": "gid://shopify/MailingAddress/25009566253303?model_name=Address",
-      "firstName": "Harry",
-      "lastName": "Potter",
+      "firstName": "Alex",
+      "lastName": "Morgan",
       "company": null,
       "address1": "",
       "address2": null,
@@ -1093,17 +1097,17 @@ The configuration fields are the same for all triggers — refer to the screensh
     },
     "shippingAddress": {
       "id": "gid://shopify/MailingAddress/25009566220535?model_name=Address",
-      "firstName": "Harry",
-      "lastName": "Potter",
+      "firstName": "Alex",
+      "lastName": "Morgan",
       "company": null,
       "address1": "ABC apartment",
       "address2": "AL Block",
-      "city": "California",
+      "city": "Los Angeles",
       "countryCodeV2": "US",
       "zip": "90011",
       "province": "California",
       "provinceCode": "CA",
-      "phone": "+18890179971"
+      "phone": "+15555550147"
     },
     "tags": [],
     "metafields": {
@@ -1111,12 +1115,12 @@ The configuration fields are the same for all triggers — refer to the screensh
     },
     "customer": {
       "id": "gid://shopify/Customer/10468887789815",
-      "firstName": "Harry",
-      "lastName": "Potter",
-      "displayName": "Harry Potter",
+      "firstName": "Alex",
+      "lastName": "Morgan",
+      "displayName": "Alex Morgan",
       "defaultPhoneNumber": null,
       "defaultEmailAddress": {
-        "emailAddress": "e9e19689harrypotter01@gmail.com"
+        "emailAddress": "alex.morgan@yopmail.com"
       },
       "addresses": [
         {
@@ -1125,9 +1129,9 @@ The configuration fields are the same for all triggers — refer to the screensh
           "address2": null,
           "city": null,
           "countryCodeV2": "US",
-          "firstName": "Harry",
-          "lastName": "Potter",
-          "name": "Harry Potter",
+          "firstName": "Alex",
+          "lastName": "Morgan",
+          "name": "Alex Morgan",
           "phone": null,
           "province": null,
           "provinceCode": null,
@@ -1137,12 +1141,12 @@ The configuration fields are the same for all triggers — refer to the screensh
           "id": "gid://shopify/MailingAddress/13127585923319?model_name=CustomerAddress",
           "address1": "ABC apartment",
           "address2": "AL Block",
-          "city": "California",
+          "city": "Los Angeles",
           "countryCodeV2": "US",
-          "firstName": "Harry",
-          "lastName": "Potter",
-          "name": "Harry Potter",
-          "phone": "+18890179971",
+          "firstName": "Alex",
+          "lastName": "Morgan",
+          "name": "Alex Morgan",
+          "phone": "+15555550147",
           "province": "California",
           "provinceCode": "CA",
           "zip": "90011"
@@ -1152,12 +1156,12 @@ The configuration fields are the same for all triggers — refer to the screensh
         "id": "gid://shopify/MailingAddress/13127585923319?model_name=CustomerAddress",
         "address1": "ABC apartment",
         "address2": "AL Block",
-        "city": "California",
+        "city": "Los Angeles",
         "countryCodeV2": "US",
-        "firstName": "Harry",
-        "lastName": "Potter",
-        "name": "Harry Potter",
-        "phone": "+18890179971",
+        "firstName": "Alex",
+        "lastName": "Morgan",
+        "name": "Alex Morgan",
+        "phone": "+15555550147",
         "province": "California",
         "provinceCode": "CA",
         "zip": "90011"
@@ -1171,7 +1175,7 @@ The configuration fields are the same for all triggers — refer to the screensh
     "displayFinancialStatus": "PAID",
     "displayFulfillmentStatus": "UNFULFILLED",
     "legacyResourceId": "8238230241527",
-    "email": "e9e19689harrypotter01@gmail.com",
+    "email": "alex.morgan@yopmail.com",
     "fullyPaid": true,
     "updatedAt": "2026-12-02T10:54:07Z",
     "paymentTerms": null,
@@ -1722,108 +1726,21 @@ Click on **Continue**, then **Run** the node.
 
 ##### Result
 
-The result has the same structure as the [New Orders Created](#new-orders-created) trigger, with `displayFulfillmentStatus`, `legacyResourceId`, and `paymentTerms` included for each order.
+The result has the same structure as the [New Orders Created](#new-orders-created) trigger, with `displayFulfillmentStatus`, `legacyResourceId`, and `paymentTerms` included for each order. The sample below is shortened to the main order fields and price fields. See [New Orders Created](#new-orders-created) for the full result.
 
 ```json
 [
   {
-    "billingAddress": {
-      "id": "gid://shopify/MailingAddress/25009566253303?model_name=Address",
-      "firstName": "Harry",
-      "lastName": "Potter",
-      "company": null,
-      "address1": "",
-      "address2": null,
-      "city": "",
-      "country": "United States",
-      "countryCodeV2": "US",
-      "zip": null,
-      "province": null,
-      "provinceCode": null
-    },
-    "shippingAddress": {
-      "id": "gid://shopify/MailingAddress/25009566220535?model_name=Address",
-      "firstName": "Harry",
-      "lastName": "Potter",
-      "company": null,
-      "address1": "ABC apartment",
-      "address2": "AL Block",
-      "city": "California",
-      "country": "United States",
-      "countryCodeV2": "US",
-      "zip": "90011",
-      "province": "California",
-      "provinceCode": "CA"
-    },
-    "tags": [],
-    "metafields": {
-      "nodes": []
-    },
-    "customer": {
-      "id": "gid://shopify/Customer/10468887789815",
-      "firstName": "Harry",
-      "lastName": "Potter",
-      "displayName": "Harry Potter",
-      "phone": null,
-      "email": "e9e19689harrypotter01@gmail.com",
-      "addresses": [
-        {
-          "id": "gid://shopify/MailingAddress/12807515570423?model_name=CustomerAddress",
-          "address1": null,
-          "address2": null,
-          "city": null,
-          "country": "United States",
-          "countryCodeV2": "US",
-          "firstName": "Harry",
-          "lastName": "Potter",
-          "name": "Harry Potter",
-          "phone": null,
-          "province": null,
-          "provinceCode": null,
-          "zip": null
-        },
-        {
-          "id": "gid://shopify/MailingAddress/13127585923319?model_name=CustomerAddress",
-          "address1": "ABC apartment",
-          "address2": "AL Block",
-          "city": "California",
-          "country": "United States",
-          "countryCodeV2": "US",
-          "firstName": "Harry",
-          "lastName": "Potter",
-          "name": "Harry Potter",
-          "phone": "+18890179971",
-          "province": "California",
-          "provinceCode": "CA",
-          "zip": "90011"
-        }
-      ],
-      "defaultAddress": {
-        "id": "gid://shopify/MailingAddress/13127585923319?model_name=CustomerAddress",
-        "address1": "ABC apartment",
-        "address2": "AL Block",
-        "city": "California",
-        "country": "United States",
-        "countryCodeV2": "US",
-        "firstName": "Harry",
-        "lastName": "Potter",
-        "name": "Harry Potter",
-        "phone": "+18890179971",
-        "province": "California",
-        "provinceCode": "CA",
-        "zip": "90011"
-      }
-    },
     "id": "gid://shopify/Order/8238230241527",
     "name": "#1024",
     "createdAt": "2026-12-02T10:54:05Z",
+    "updatedAt": "2026-12-02T10:54:07Z",
     "currencyCode": "USD",
     "displayFinancialStatus": "PAID",
     "displayFulfillmentStatus": "UNFULFILLED",
     "legacyResourceId": "8238230241527",
-    "email": "e9e19689harrypotter01@gmail.com",
+    "email": "alex.morgan@yopmail.com",
     "fullyPaid": true,
-    "updatedAt": "2026-12-02T10:54:07Z",
     "paymentTerms": null,
     "currentSubtotalPriceSet": {
       "shopMoney": {
@@ -1855,36 +1772,6 @@ The result has the same structure as the [New Orders Created](#new-orders-create
         "currencyCode": "INR"
       }
     },
-    "currentTotalPriceSet": {
-      "shopMoney": {
-        "amount": "682.0",
-        "currencyCode": "USD"
-      },
-      "presentmentMoney": {
-        "amount": "62942.98",
-        "currencyCode": "INR"
-      }
-    },
-    "transactions": [
-      {
-        "id": "gid://shopify/OrderTransaction/10402448933111",
-        "gateway": "manual",
-        "paymentIcon": {
-          "altText": "other"
-        },
-        "accountNumber": "",
-        "amountSet": {
-          "shopMoney": {
-            "amount": "682.02",
-            "currencyCode": "USD"
-          },
-          "presentmentMoney": {
-            "amount": "62942.98",
-            "currencyCode": "INR"
-          }
-        }
-      }
-    ],
     "totalDiscountsSet": {
       "shopMoney": {
         "amount": "106.29",
@@ -1909,6 +1796,16 @@ The result has the same structure as the [New Orders Created](#new-orders-create
         }
       ]
     },
+    "shippingAddress": {
+      "firstName": "Alex",
+      "lastName": "Morgan",
+      "address1": "ABC apartment",
+      "city": "Los Angeles",
+      "province": "California",
+      "provinceCode": "CA",
+      "zip": "90011",
+      "countryCodeV2": "US"
+    },
     "lineItems": {
       "nodes": [
         {
@@ -1927,389 +1824,26 @@ The result has the same structure as the [New Orders Created](#new-orders-create
               "currencyCode": "INR"
             }
           },
-          "taxLines": [
-            {
-              "title": "California State Tax",
-              "rate": 0.06,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "16.25",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "1499.7",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Los Angeles County District Tax Sp",
-              "rate": 0.03,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "8.12",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "749.39",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange Co Local Tax Sl",
-              "rate": 0.01,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "2.71",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "250.1",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange County Tax",
-              "rate": 0.0025,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.68",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "62.76",
-                  "currencyCode": "INR"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "gid://shopify/LineItem/20515056910583",
-          "sku": "C00014",
-          "quantity": 4,
-          "title": "Laptop case",
-          "name": "Laptop case",
-          "originalUnitPriceSet": {
+          "discountedUnitPriceAfterAllDiscountsSet": {
             "shopMoney": {
-              "amount": "97.52",
+              "amount": "45.13",
               "currencyCode": "USD"
             },
             "presentmentMoney": {
-              "amount": "9000.0",
+              "amount": "4165.0",
               "currencyCode": "INR"
             }
           },
-          "taxLines": [
-            {
-              "title": "California State Tax",
-              "rate": 0.06,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "19.89",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "1835.63",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Los Angeles County District Tax Sp",
-              "rate": 0.03,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "9.95",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "918.28",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange Co Local Tax Sl",
-              "rate": 0.01,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "3.32",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "306.4",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange County Tax",
-              "rate": 0.0025,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.83",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "76.6",
-                  "currencyCode": "INR"
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    "fulfillmentOrders": {
-      "nodes": [
-        {
-          "id": "gid://shopify/FulfillmentOrder/9338731561207",
-          "lineItems": {
-            "nodes": [
-              {
-                "id": "gid://shopify/FulfillmentOrderLineItem/20696048894199"
-              },
-              {
-                "id": "gid://shopify/FulfillmentOrderLineItem/20696048926967"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "taxLines": [
-      {
-        "title": "California State Tax",
-        "rate": 0.06
-      },
-      {
-        "title": "Los Angeles County District Tax Sp",
-        "rate": 0.03
-      },
-      {
-        "title": "Orange Co Local Tax Sl",
-        "rate": 0.01
-      },
-      {
-        "title": "Orange County Tax",
-        "rate": 0.0025
-      }
-    ],
-    "currentTotalTaxSet": {
-      "shopMoney": {
-        "amount": "63.42",
-        "currencyCode": "USD"
-      },
-      "presentmentMoney": {
-        "amount": "5852.98",
-        "currencyCode": "INR"
-      }
-    },
-    "shippingLine": {
-      "id": "gid://shopify/ShippingLine/6992411951351",
-      "code": "Express",
-      "title": "Express",
-      "carrierIdentifier": null,
-      "custom": false,
-      "deliveryCategory": null,
-      "isRemoved": false,
-      "phone": null,
-      "shippingRateHandle": "shopify-Express-16.25",
-      "source": "shopify",
-      "currentDiscountedPriceSet": {
-        "shopMoney": {
-          "amount": "16.25",
-          "currencyCode": "USD"
-        },
-        "presentmentMoney": {
-          "amount": "1500.0",
-          "currencyCode": "INR"
-        }
-      },
-      "discountedPriceSet": {
-        "shopMoney": {
-          "amount": "16.25",
-          "currencyCode": "USD"
-        },
-        "presentmentMoney": {
-          "amount": "1500.0",
-          "currencyCode": "INR"
-        }
-      },
-      "originalPriceSet": {
-        "shopMoney": {
-          "amount": "16.25",
-          "currencyCode": "USD"
-        },
-        "presentmentMoney": {
-          "amount": "1500.0",
-          "currencyCode": "INR"
-        }
-      },
-      "discountAllocations": [],
-      "taxLines": [
-        {
-          "title": "California State Tax",
-          "rate": 0.06,
-          "priceSet": {
+          "discountedTotalSet": {
             "shopMoney": {
-              "amount": "0.98",
+              "amount": "318.54",
               "currencyCode": "USD"
             },
             "presentmentMoney": {
-              "amount": "90.44",
+              "amount": "29400.0",
               "currencyCode": "INR"
             }
           }
-        },
-        {
-          "title": "Los Angeles County District Tax Sp",
-          "rate": 0.03,
-          "priceSet": {
-            "shopMoney": {
-              "amount": "0.49",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "45.22",
-              "currencyCode": "INR"
-            }
-          }
-        },
-        {
-          "title": "Orange Co Local Tax Sl",
-          "rate": 0.01,
-          "priceSet": {
-            "shopMoney": {
-              "amount": "0.16",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "14.77",
-              "currencyCode": "INR"
-            }
-          }
-        },
-        {
-          "title": "Orange County Tax",
-          "rate": 0.0025,
-          "priceSet": {
-            "shopMoney": {
-              "amount": "0.04",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "3.69",
-              "currencyCode": "INR"
-            }
-          }
-        }
-      ]
-    },
-    "shippingLines": {
-      "nodes": [
-        {
-          "id": "gid://shopify/ShippingLine/6992411951351",
-          "code": "Express",
-          "carrierIdentifier": null,
-          "custom": false,
-          "deliveryCategory": null,
-          "isRemoved": false,
-          "phone": null,
-          "shippingRateHandle": "shopify-Express-16.25",
-          "source": "shopify",
-          "currentDiscountedPriceSet": {
-            "shopMoney": {
-              "amount": "16.25",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "1500.0",
-              "currencyCode": "INR"
-            }
-          },
-          "discountedPriceSet": {
-            "shopMoney": {
-              "amount": "16.25",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "1500.0",
-              "currencyCode": "INR"
-            }
-          },
-          "originalPriceSet": {
-            "shopMoney": {
-              "amount": "16.25",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "1500.0",
-              "currencyCode": "INR"
-            }
-          },
-          "discountAllocations": [],
-          "taxLines": [
-            {
-              "title": "California State Tax",
-              "rate": 0.06,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.98",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "90.44",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Los Angeles County District Tax Sp",
-              "rate": 0.03,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.49",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "45.22",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange Co Local Tax Sl",
-              "rate": 0.01,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.16",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "14.77",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange County Tax",
-              "rate": 0.0025,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.04",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "3.69",
-                  "currencyCode": "INR"
-                }
-              }
-            }
-          ]
         }
       ]
     }
@@ -4533,7 +4067,7 @@ Click on **Continue** button
 | Note        | Add a note about the company. (e.g., "Company Note Updated")                                      |
 
 :::note
-Configure only the fields you want to change. Any field you leave unconfigured keeps its current value.
+Company ID is required. External ID must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value.
 :::
 
 Click on **Continue**, then click **Run** node.
@@ -4549,6 +4083,8 @@ In this example, **Company ID** is set to the company to update, and the optiona
 ---
 
 ##### Result
+
+Returns the updated company. The sample below is shortened to the main company fields.
 
 ```json
 [
@@ -4566,350 +4102,6 @@ In this example, **Company ID** is set to the company to update, and the optiona
           "firstName": "AMC",
           "lastName": "Pvt Ltd"
         }
-      },
-      "contacts": {
-        "edges": [
-          {
-            "node": {
-              "id": "gid://shopify/CompanyContact/10686726391",
-              "title": "Sales Manager",
-              "customer": {
-                "email": "97ae9c4anewcompanabc9933@yopmail.com",
-                "firstName": "AMC",
-                "lastName": "Pvt Ltd"
-              }
-            }
-          },
-          {
-            "node": {
-              "id": "gid://shopify/CompanyContact/10686857463",
-              "title": "Junior",
-              "customer": {
-                "email": "newcompanabc233@yopmail.com",
-                "firstName": "NewABC",
-                "lastName": "NewCompany"
-              }
-            }
-          }
-        ]
-      },
-      "contactRoles": {
-        "edges": [
-          {
-            "node": {
-              "id": "gid://shopify/CompanyContactRole/24946606327",
-              "name": "Location admin"
-            }
-          },
-          {
-            "node": {
-              "id": "gid://shopify/CompanyContactRole/24946639095",
-              "name": "Ordering only"
-            }
-          }
-        ]
-      },
-      "locations": {
-        "nodes": [
-          {
-            "billingAddress": {
-              "id": "gid://shopify/CompanyAddress/20093468919",
-              "address1": "Iosa Dr",
-              "address2": "LK89AA",
-              "city": "Florida update",
-              "zip": "32003",
-              "companyName": "AMT Pvt Ltd",
-              "country": "United States",
-              "countryCode": "US",
-              "createdAt": "2026-06-17T08:03:23Z",
-              "phone": "+17288991121",
-              "province": "Florida",
-              "zoneCode": "FL",
-              "updatedAt": "2026-12-03T11:35:24Z",
-              "formattedAddress": [
-                "AMT Pvt Ltd",
-                "Iosa Dr",
-                "LK89AA",
-                "Florida update FL 32003",
-                "United States"
-              ],
-              "firstName": "Kol8927",
-              "lastName": "Gupta",
-              "formattedArea": "Florida update FL, United States",
-              "recipient": "Nemesis"
-            },
-            "shippingAddress": {
-              "id": "gid://shopify/CompanyAddress/20093436151",
-              "address1": "Iosa Dr",
-              "address2": "LK89AA",
-              "city": "Florida update",
-              "companyName": "AMT Pvt Ltd",
-              "zip": "700156",
-              "phone": "+17278991121",
-              "province": "West Bengal",
-              "lastName": "KKSU",
-              "firstName": "Kol8927",
-              "formattedAddress": [
-                "AMT Pvt Ltd",
-                "Iosa Dr",
-                "LK89AA",
-                "700156 Florida update WB",
-                "India"
-              ],
-              "formattedArea": "Florida update WB, India",
-              "country": "India",
-              "countryCode": "IN",
-              "zoneCode": "WB",
-              "createdAt": "2026-06-17T08:03:23Z",
-              "updatedAt": "2026-12-03T12:20:55Z",
-              "recipient": "nme"
-            },
-            "orders": {
-              "nodes": [
-                {
-                  "id": "gid://shopify/Order/7747444605175",
-                  "name": "#1002",
-                  "tags": [],
-                  "totalPriceSet": {
-                    "presentmentMoney": {
-                      "amount": "18.82",
-                      "__typename": "MoneyV2"
-                    }
-                  },
-                  "lineItems": {
-                    "nodes": [
-                      {
-                        "id": "gid://shopify/LineItem/19496624029943",
-                        "name": "Customized Water Bottle - Small",
-                        "product": {
-                          "id": "gid://shopify/Product/10004250427639"
-                        },
-                        "originalTotalSet": {
-                          "presentmentMoney": {
-                            "amount": "18.82",
-                            "__typename": "MoneyV2"
-                          }
-                        }
-                      }
-                    ]
-                  }
-                },
-                {
-                  "id": "gid://shopify/Order/7750432260343",
-                  "name": "#1004",
-                  "tags": [],
-                  "totalPriceSet": {
-                    "presentmentMoney": {
-                      "amount": "18.82",
-                      "__typename": "MoneyV2"
-                    }
-                  },
-                  "lineItems": {
-                    "nodes": [
-                      {
-                        "id": "gid://shopify/LineItem/19501472743671",
-                        "name": "Customized Water Bottle - Small",
-                        "product": {
-                          "id": "gid://shopify/Product/10004250427639"
-                        },
-                        "originalTotalSet": {
-                          "presentmentMoney": {
-                            "amount": "18.82",
-                            "__typename": "MoneyV2"
-                          }
-                        }
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            "catalogs": {
-              "nodes": []
-            }
-          },
-          {
-            "billingAddress": {
-              "id": "gid://shopify/CompanyAddress/20093534455",
-              "address1": "Iosa Draa",
-              "address2": "Iosa Draaaa",
-              "city": "Jacksonville",
-              "zip": "32277",
-              "companyName": "AMT Pvt Ltd",
-              "country": "United States",
-              "countryCode": "US",
-              "createdAt": "2026-06-17T08:17:22Z",
-              "phone": "+12293889334",
-              "province": "Florida",
-              "zoneCode": "FL",
-              "updatedAt": "2026-06-17T08:17:22Z",
-              "formattedAddress": [
-                "AMT Pvt Ltd",
-                "Iosa Draa",
-                "Iosa Draaaa",
-                "Jacksonville FL 32277",
-                "United States"
-              ],
-              "firstName": "Kol8927aa",
-              "lastName": "KKSUaa",
-              "formattedArea": "Jacksonville FL, United States",
-              "recipient": null
-            },
-            "shippingAddress": {
-              "id": "gid://shopify/CompanyAddress/20093501687",
-              "address1": "Iosa Drwww",
-              "address2": "LK89AAww",
-              "city": "Jacksonville",
-              "companyName": "AMT Pvt Ltd",
-              "zip": "32277",
-              "phone": "+12293889300",
-              "province": "Florida",
-              "lastName": "KKSUww",
-              "firstName": "Kol8927ww",
-              "formattedAddress": [
-                "AMT Pvt Ltd",
-                "Iosa Drwww",
-                "LK89AAww",
-                "Jacksonville FL 32277",
-                "United States"
-              ],
-              "formattedArea": "Jacksonville FL, United States",
-              "country": "United States",
-              "countryCode": "US",
-              "zoneCode": "FL",
-              "createdAt": "2026-06-17T08:17:22Z",
-              "updatedAt": "2026-06-17T08:17:22Z",
-              "recipient": null
-            },
-            "orders": {
-              "nodes": []
-            },
-            "catalogs": {
-              "nodes": []
-            }
-          },
-          {
-            "billingAddress": {
-              "id": "gid://shopify/CompanyAddress/20093599991",
-              "address1": "Iosa Draa",
-              "address2": "Iosa Draaaa",
-              "city": "Jacksonville",
-              "zip": "32277",
-              "companyName": "AMT Pvt Ltd",
-              "country": "United States",
-              "countryCode": "US",
-              "createdAt": "2026-06-17T08:20:06Z",
-              "phone": "+12293889334",
-              "province": "Florida",
-              "zoneCode": "FL",
-              "updatedAt": "2026-06-17T08:20:06Z",
-              "formattedAddress": [
-                "AMT Pvt Ltd",
-                "Iosa Draa",
-                "Iosa Draaaa",
-                "Jacksonville FL 32277",
-                "United States"
-              ],
-              "firstName": "Kol8927aa",
-              "lastName": "KKSUaa",
-              "formattedArea": "Jacksonville FL, United States",
-              "recipient": null
-            },
-            "shippingAddress": {
-              "id": "gid://shopify/CompanyAddress/20093567223",
-              "address1": "Iosa Drwww",
-              "address2": "LK89AAww",
-              "city": "Jacksonville",
-              "companyName": "AMT Pvt Ltd",
-              "zip": "32277",
-              "phone": "+12293889300",
-              "province": "Florida",
-              "lastName": "KKSUww",
-              "firstName": "Kol8927ww",
-              "formattedAddress": [
-                "AMT Pvt Ltd",
-                "Iosa Drwww",
-                "LK89AAww",
-                "Jacksonville FL 32277",
-                "United States"
-              ],
-              "formattedArea": "Jacksonville FL, United States",
-              "country": "United States",
-              "countryCode": "US",
-              "zoneCode": "FL",
-              "createdAt": "2026-06-17T08:20:06Z",
-              "updatedAt": "2026-06-17T08:20:06Z",
-              "recipient": null
-            },
-            "orders": {
-              "nodes": []
-            },
-            "catalogs": {
-              "nodes": []
-            }
-          },
-          {
-            "billingAddress": {
-              "id": "gid://shopify/CompanyAddress/22186000631",
-              "address1": "AKC Street, DB Block",
-              "address2": null,
-              "city": "California",
-              "zip": "90012",
-              "companyName": "AMT Pvt Ltd",
-              "country": "United States",
-              "countryCode": "US",
-              "createdAt": "2026-11-26T11:30:51Z",
-              "phone": "+16789978798",
-              "province": "California",
-              "zoneCode": "CA",
-              "updatedAt": "2026-11-26T11:30:51Z",
-              "formattedAddress": [
-                "AMT Pvt Ltd",
-                "AKC Street, DB Block",
-                "California CA 90012",
-                "United States"
-              ],
-              "firstName": null,
-              "lastName": null,
-              "formattedArea": "California CA, United States",
-              "recipient": "Test Company 1"
-            },
-            "shippingAddress": {
-              "id": "gid://shopify/CompanyAddress/22185967863",
-              "address1": "AKC Street, DB Block",
-              "address2": null,
-              "city": "California",
-              "companyName": "AMT Pvt Ltd",
-              "zip": "90012",
-              "phone": "+16789978798",
-              "province": "California",
-              "lastName": null,
-              "firstName": null,
-              "formattedAddress": [
-                "AMT Pvt Ltd",
-                "AKC Street, DB Block",
-                "California CA 90012",
-                "United States"
-              ],
-              "formattedArea": "California CA, United States",
-              "country": "United States",
-              "countryCode": "US",
-              "zoneCode": "CA",
-              "createdAt": "2026-11-26T11:30:51Z",
-              "updatedAt": "2026-11-26T11:30:51Z",
-              "recipient": "Test Company 1"
-            },
-            "orders": {
-              "nodes": []
-            },
-            "catalogs": {
-              "nodes": []
-            }
-          }
-        ]
-      },
-      "metafields": {
-        "nodes": []
       }
     },
     "userErrors": []
@@ -4936,15 +4128,15 @@ Click on **Continue** button
 | Field              | Description                                                                                                      |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------- |
 | Company contact ID | Enter the unique identifier of the company contact to update. (e.g., "gid://shopify/CompanyContact/10686726391") |
-| First name         | Enter the first name of the contact. (e.g., "Harry")                                                             |
-| Last name          | Enter the last name of the contact. (e.g., "Potter")                                                             |
-| Email              | Enter the email address of the contact. (e.g., "harry.potter@yopmail.com")                                       |
-| Phone              | Enter the phone number of the contact. (e.g., "+919991882811")                                                   |
+| First name         | Enter the first name of the contact. (e.g., "Alex")                                                              |
+| Last name          | Enter the last name of the contact. (e.g., "Morgan")                                                             |
+| Email              | Enter the email address of the contact. (e.g., "alex.morgan@yopmail.com")                                        |
+| Phone              | Enter the phone number of the contact. (e.g., "+15555550123")                                                    |
 | Title              | Enter the job title of the contact. (e.g., "Sales Manager")                                                      |
-| Locale             | Enter the preferred locale of the contact. (e.g., "Emt")                                                         |
+| Locale             | Enter the preferred locale of the contact. (e.g., "en")                                                          |
 
 :::note
-Configure only the fields you want to change. Any field you leave unconfigured keeps its current value.
+Company contact ID is required. Email must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value.
 :::
 
 Click on **Continue**, then click **Run** node.
@@ -4967,7 +4159,7 @@ In this example, **Company contact ID** is set to the contact to update, and the
     "companyContact": {
       "id": "gid://shopify/CompanyContact/10686726391",
       "title": "Sales Manager",
-      "locale": "Emt",
+      "locale": "en",
       "company": {
         "id": "gid://shopify/Company/12502008055",
         "name": "AMT Pvt Ltd"
@@ -4978,7 +4170,7 @@ In this example, **Company contact ID** is set to the contact to update, and the
         "lastName": "Pvt Ltd",
         "email": "97ae9c4anewcompanabc9933@yopmail.com",
         "defaultPhoneNumber": {
-          "phoneNumber": "+919991882811"
+          "phoneNumber": "+15555550123"
         }
       }
     },
@@ -5003,18 +4195,18 @@ Click on **Continue** button
 
 ##### Configuration Fields
 
-| Field                          | Description                                                                                                                           |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Company location ID            | Enter the unique identifier of the company location to update. (e.g., "gid://shopify/CompanyLocation/12903940343")                    |
-| Name                           | Enter the new name of the location. (e.g., "losa dr address for test")                                                                |
-| Phone                          | Enter the phone number of the location. (e.g., "2189119911")                                                                          |
-| Locale                         | Enter the preferred language of the location. (e.g., "en")                                                                            |
-| External ID                    | Enter a unique ID for the location from your own system. (e.g., "#6279092")                                                           |
-| Note                           | Add a note about the location. (e.g., "Updated the note")                                                                             |
-| Buyer experience configuration | Set the buyer experience settings for the location, such as payment terms, checkout to draft, editable shipping address, and deposit. |
+| Field                          | Description                                                                                                                                                                 |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Company location ID            | Enter the unique identifier of the company location to update. (e.g., "gid://shopify/CompanyLocation/12903940343")                                                          |
+| Name                           | Enter the new name of the location. (e.g., "Main Warehouse")                                                                                                                |
+| Phone                          | Enter the phone number of the location. (e.g., "+15555550142")                                                                                                              |
+| Locale                         | Enter the preferred language of the location. (e.g., "en")                                                                                                                  |
+| External ID                    | Enter a unique ID for the location from your own system. (e.g., "#6279092")                                                                                                 |
+| Note                           | Add a note about the location. (e.g., "Updated the note")                                                                                                                   |
+| Buyer experience configuration | Set the buyer experience settings for the location: **Checkout to draft**, **Editable shipping address**, **Payment terms template ID**, and **Deposit percentage** (1–99). |
 
 :::note
-Configure only the fields you want to change. Any field you leave unconfigured keeps its current value.
+Company location ID is required. External ID must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value.
 :::
 
 Click on **Continue**, then click **Run** node.
@@ -5036,38 +4228,38 @@ In this example, **Company location ID** is set to the location to update, and t
   {
     "companyLocation": {
       "id": "gid://shopify/CompanyLocation/12903940343",
-      "name": "losa dr address for test",
+      "name": "Main Warehouse",
       "note": "Updated the note",
-      "phone": "+12189119911",
+      "phone": "+15555550142",
       "externalId": "#6279092",
-      "locale": "hqgwqghwe",
+      "locale": "en",
       "createdAt": "2026-06-17T08:03:23Z",
       "updatedAt": "2026-12-03T12:28:08Z",
       "billingAddress": {
         "id": "gid://shopify/CompanyAddress/20093468919",
-        "city": "Florida update",
+        "city": "Jacksonville",
         "companyName": "AMT Pvt Ltd",
-        "firstName": "Kol8927",
+        "firstName": "Jordan",
         "lastName": "Gupta",
-        "recipient": "Nemesis",
-        "zip": "32003",
-        "phone": "+17288991121",
+        "recipient": "Receiving Department",
+        "zip": "32256",
+        "phone": "+15555550151",
         "province": "Florida",
         "countryCode": "US",
         "country": "United States"
       },
       "shippingAddress": {
         "id": "gid://shopify/CompanyAddress/20093436151",
-        "city": "Florida update",
+        "city": "Jacksonville",
         "companyName": "AMT Pvt Ltd",
-        "firstName": "Kol8927",
-        "lastName": "KKSU",
-        "recipient": "nme",
-        "zip": "700156",
-        "phone": "+17278991121",
-        "province": "West Bengal",
-        "countryCode": "IN",
-        "country": "India"
+        "firstName": "Jordan",
+        "lastName": "Lee",
+        "recipient": "Accounts Payable",
+        "zip": "32202",
+        "phone": "+15555550152",
+        "province": "Florida",
+        "countryCode": "US",
+        "country": "United States"
       },
       "buyerExperienceConfiguration": {
         "checkoutToDraft": false,
@@ -5107,23 +4299,23 @@ Click on **Continue** button
 
 ##### Configuration Fields
 
-| Field               | Description                                                                                                                               |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Company location ID | Enter the unique identifier of the company location whose address you want to update. (e.g., "gid://shopify/CompanyLocation/12903940343") |
-| Address to update   | Select which address of the location to update, **Shipping address** or **Billing address**. (e.g., "Shipping address")                   |
-| First name          | Enter the first name of the recipient. (e.g., "Aman")                                                                                     |
-| Last name           | Enter the last name of the recipient. (e.g., "Gupta")                                                                                     |
-| Recipient           | Enter the name of the recipient or department. (e.g., "hjyuye")                                                                           |
-| Address 1           | Enter the first line of the address. (e.g., "New address")                                                                                |
-| Address 2           | Enter the second line of the address. (e.g., "Updated address")                                                                           |
-| City                | Enter the city of the address. (e.g., "Florida")                                                                                          |
-| Zone code           | Enter the province or state code of the address. (e.g., "FL")                                                                             |
-| ZIP/Postal code     | Enter the ZIP or postal code of the address. (e.g., "32202")                                                                              |
-| Country code        | Enter the two-letter country code of the address. (e.g., "US")                                                                            |
-| Phone               | Enter the phone number of the address. (e.g., "+12125550147")                                                                             |
+| Field               | Description                                                                                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Company location ID | Enter the unique identifier of the company location whose address you want to update. (e.g., "gid://shopify/CompanyLocation/12903940343")                         |
+| Address to update   | Select which address of the location to update, **Shipping address** or **Billing address**. (e.g., "Shipping address")                                           |
+| First name          | Enter the first name of the recipient. (e.g., "Aman")                                                                                                             |
+| Last name           | Enter the last name of the recipient. (e.g., "Gupta")                                                                                                             |
+| Recipient           | Enter the name of the recipient or department. (e.g., "Receiving Department")                                                                                     |
+| Address 1           | Enter the first line of the address. (e.g., "New address")                                                                                                        |
+| Address 2           | Enter the second line of the address. (e.g., "Updated address")                                                                                                   |
+| City                | Enter the city of the address. (e.g., "Jacksonville")                                                                                                             |
+| Province code       | Enter the province or state code of the address. (e.g., "FL")                                                                                                     |
+| ZIP/Postal code     | Enter the ZIP or postal code of the address. (e.g., "32202")                                                                                                      |
+| Country code        | Enter the two-letter country code of the address. Add only to change the country. The province code and ZIP/postal code must belong to that country. (e.g., "US") |
+| Phone               | Enter the phone number of the address. (e.g., "+12125550147")                                                                                                     |
 
 :::note
-Configure only the fields you want to change. Any field you leave unconfigured keeps its current value. Each run updates one address. To update both the shipping and billing addresses, run the action twice.
+Company location ID and Address to update are required. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value. Each run updates one address. To update both the shipping and billing addresses, run the action twice.
 :::
 
 Click on **Continue**, then click **Run** node.
@@ -5148,7 +4340,7 @@ In this example, **Company location ID** is set to the location to update, **Add
         "id": "gid://shopify/CompanyAddress/20093436151",
         "address1": "New address",
         "address2": "Updated address",
-        "city": "Florida",
+        "city": "Jacksonville",
         "zip": "32202",
         "companyName": "AMT Pvt Ltd",
         "country": "United States",
@@ -5158,12 +4350,12 @@ In this example, **Company location ID** is set to the location to update, **Add
         "zoneCode": "FL",
         "firstName": "Aman",
         "lastName": "Gupta",
-        "recipient": "hjyuye",
+        "recipient": "Receiving Department",
         "formattedAddress": [
           "AMT Pvt Ltd",
           "New address",
           "Updated address",
-          "Florida FL 32202",
+          "Jacksonville FL 32202",
           "United States"
         ],
         "createdAt": "2026-06-17T08:03:23Z",
@@ -6674,6 +5866,8 @@ Click on **Continue** button
 
 ##### Result
 
+Returns the full order, with the same structure as the [Orders Updated](#orders-updated) trigger. The sample below is shortened to the main order fields and price fields. See [New Orders Created](#new-orders-created) for the full result.
+
 ```json
 [
   {
@@ -6685,95 +5879,9 @@ Click on **Continue** button
     "displayFinancialStatus": "PAID",
     "displayFulfillmentStatus": "UNFULFILLED",
     "legacyResourceId": "8238230241527",
-    "email": "e9e19689harrypotter01@gmail.com",
+    "email": "alex.morgan@yopmail.com",
     "fullyPaid": true,
-    "billingAddress": {
-      "id": "gid://shopify/MailingAddress/25009566253303?model_name=Address",
-      "firstName": "Harry",
-      "lastName": "Potter",
-      "company": null,
-      "address1": "",
-      "address2": null,
-      "city": "",
-      "country": "United States",
-      "countryCodeV2": "US",
-      "zip": null,
-      "province": null,
-      "provinceCode": null
-    },
-    "shippingAddress": {
-      "id": "gid://shopify/MailingAddress/25009566220535?model_name=Address",
-      "firstName": "Harry",
-      "lastName": "Potter",
-      "company": null,
-      "address1": "ABC apartment",
-      "address2": "AL Block",
-      "city": "California",
-      "country": "United States",
-      "countryCodeV2": "US",
-      "zip": "90011",
-      "province": "California",
-      "provinceCode": "CA"
-    },
-    "tags": [],
-    "metafields": {
-      "nodes": []
-    },
-    "customer": {
-      "id": "gid://shopify/Customer/10468887789815",
-      "firstName": "Harry",
-      "lastName": "Potter",
-      "displayName": "Harry Potter",
-      "phone": null,
-      "email": "e9e19689harrypotter01@gmail.com",
-      "addresses": [
-        {
-          "id": "gid://shopify/MailingAddress/12807515570423?model_name=CustomerAddress",
-          "address1": null,
-          "address2": null,
-          "city": null,
-          "country": "United States",
-          "countryCodeV2": "US",
-          "firstName": "Harry",
-          "lastName": "Potter",
-          "name": "Harry Potter",
-          "phone": null,
-          "province": null,
-          "provinceCode": null,
-          "zip": null
-        },
-        {
-          "id": "gid://shopify/MailingAddress/13127585923319?model_name=CustomerAddress",
-          "address1": "ABC apartment",
-          "address2": "AL Block",
-          "city": "California",
-          "country": "United States",
-          "countryCodeV2": "US",
-          "firstName": "Harry",
-          "lastName": "Potter",
-          "name": "Harry Potter",
-          "phone": "+18890179971",
-          "province": "California",
-          "provinceCode": "CA",
-          "zip": "90011"
-        }
-      ],
-      "defaultAddress": {
-        "id": "gid://shopify/MailingAddress/13127585923319?model_name=CustomerAddress",
-        "address1": "ABC apartment",
-        "address2": "AL Block",
-        "city": "California",
-        "country": "United States",
-        "countryCodeV2": "US",
-        "firstName": "Harry",
-        "lastName": "Potter",
-        "name": "Harry Potter",
-        "phone": "+18890179971",
-        "province": "California",
-        "provinceCode": "CA",
-        "zip": "90011"
-      }
-    },
+    "paymentTerms": null,
     "currentSubtotalPriceSet": {
       "shopMoney": {
         "amount": "602.33",
@@ -6804,36 +5912,6 @@ Click on **Continue** button
         "currencyCode": "INR"
       }
     },
-    "currentTotalPriceSet": {
-      "shopMoney": {
-        "amount": "682.0",
-        "currencyCode": "USD"
-      },
-      "presentmentMoney": {
-        "amount": "62942.98",
-        "currencyCode": "INR"
-      }
-    },
-    "transactions": [
-      {
-        "id": "gid://shopify/OrderTransaction/10402448933111",
-        "gateway": "manual",
-        "accountNumber": "",
-        "amountSet": {
-          "shopMoney": {
-            "amount": "682.02",
-            "currencyCode": "USD"
-          },
-          "presentmentMoney": {
-            "amount": "62942.98",
-            "currencyCode": "INR"
-          }
-        },
-        "paymentIcon": {
-          "altText": "other"
-        }
-      }
-    ],
     "totalDiscountsSet": {
       "shopMoney": {
         "amount": "106.29",
@@ -6858,6 +5936,16 @@ Click on **Continue** button
         }
       ]
     },
+    "shippingAddress": {
+      "firstName": "Alex",
+      "lastName": "Morgan",
+      "address1": "ABC apartment",
+      "city": "Los Angeles",
+      "province": "California",
+      "provinceCode": "CA",
+      "zip": "90011",
+      "countryCodeV2": "US"
+    },
     "lineItems": {
       "nodes": [
         {
@@ -6876,390 +5964,26 @@ Click on **Continue** button
               "currencyCode": "INR"
             }
           },
-          "taxLines": [
-            {
-              "title": "California State Tax",
-              "rate": 0.06,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "16.25",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "1499.7",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Los Angeles County District Tax Sp",
-              "rate": 0.03,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "8.12",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "749.39",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange Co Local Tax Sl",
-              "rate": 0.01,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "2.71",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "250.1",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange County Tax",
-              "rate": 0.0025,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.68",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "62.76",
-                  "currencyCode": "INR"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "gid://shopify/LineItem/20515056910583",
-          "sku": "C00014",
-          "quantity": 4,
-          "title": "Laptop case",
-          "name": "Laptop case",
-          "originalUnitPriceSet": {
+          "discountedUnitPriceAfterAllDiscountsSet": {
             "shopMoney": {
-              "amount": "97.52",
+              "amount": "45.13",
               "currencyCode": "USD"
             },
             "presentmentMoney": {
-              "amount": "9000.0",
+              "amount": "4165.0",
               "currencyCode": "INR"
             }
           },
-          "taxLines": [
-            {
-              "title": "California State Tax",
-              "rate": 0.06,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "19.89",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "1835.63",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Los Angeles County District Tax Sp",
-              "rate": 0.03,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "9.95",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "918.28",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange Co Local Tax Sl",
-              "rate": 0.01,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "3.32",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "306.4",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange County Tax",
-              "rate": 0.0025,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.83",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "76.6",
-                  "currencyCode": "INR"
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    "fulfillmentOrders": {
-      "nodes": [
-        {
-          "id": "gid://shopify/FulfillmentOrder/9338731561207",
-          "lineItems": {
-            "nodes": [
-              {
-                "id": "gid://shopify/FulfillmentOrderLineItem/20696048894199"
-              },
-              {
-                "id": "gid://shopify/FulfillmentOrderLineItem/20696048926967"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "taxLines": [
-      {
-        "title": "California State Tax",
-        "rate": 0.06
-      },
-      {
-        "title": "Los Angeles County District Tax Sp",
-        "rate": 0.03
-      },
-      {
-        "title": "Orange Co Local Tax Sl",
-        "rate": 0.01
-      },
-      {
-        "title": "Orange County Tax",
-        "rate": 0.0025
-      }
-    ],
-    "currentTotalTaxSet": {
-      "shopMoney": {
-        "amount": "63.42",
-        "currencyCode": "USD"
-      },
-      "presentmentMoney": {
-        "amount": "5852.98",
-        "currencyCode": "INR"
-      }
-    },
-    "shippingLine": {
-      "id": "gid://shopify/ShippingLine/6992411951351",
-      "code": "Express",
-      "title": "Express",
-      "carrierIdentifier": null,
-      "custom": false,
-      "deliveryCategory": null,
-      "isRemoved": false,
-      "phone": null,
-      "shippingRateHandle": "shopify-Express-16.25",
-      "source": "shopify",
-      "currentDiscountedPriceSet": {
-        "shopMoney": {
-          "amount": "16.25",
-          "currencyCode": "USD"
-        },
-        "presentmentMoney": {
-          "amount": "1500.0",
-          "currencyCode": "INR"
-        }
-      },
-      "discountedPriceSet": {
-        "shopMoney": {
-          "amount": "16.25",
-          "currencyCode": "USD"
-        },
-        "presentmentMoney": {
-          "amount": "1500.0",
-          "currencyCode": "INR"
-        }
-      },
-      "originalPriceSet": {
-        "shopMoney": {
-          "amount": "16.25",
-          "currencyCode": "USD"
-        },
-        "presentmentMoney": {
-          "amount": "1500.0",
-          "currencyCode": "INR"
-        }
-      },
-      "discountAllocations": [],
-      "taxLines": [
-        {
-          "title": "California State Tax",
-          "rate": 0.06,
-          "priceSet": {
+          "discountedTotalSet": {
             "shopMoney": {
-              "amount": "0.98",
+              "amount": "318.54",
               "currencyCode": "USD"
             },
             "presentmentMoney": {
-              "amount": "90.44",
+              "amount": "29400.0",
               "currencyCode": "INR"
             }
           }
-        },
-        {
-          "title": "Los Angeles County District Tax Sp",
-          "rate": 0.03,
-          "priceSet": {
-            "shopMoney": {
-              "amount": "0.49",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "45.22",
-              "currencyCode": "INR"
-            }
-          }
-        },
-        {
-          "title": "Orange Co Local Tax Sl",
-          "rate": 0.01,
-          "priceSet": {
-            "shopMoney": {
-              "amount": "0.16",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "14.77",
-              "currencyCode": "INR"
-            }
-          }
-        },
-        {
-          "title": "Orange County Tax",
-          "rate": 0.0025,
-          "priceSet": {
-            "shopMoney": {
-              "amount": "0.04",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "3.69",
-              "currencyCode": "INR"
-            }
-          }
-        }
-      ]
-    },
-    "shippingLines": {
-      "nodes": [
-        {
-          "id": "gid://shopify/ShippingLine/6992411951351",
-          "code": "Express",
-          "title": "Express",
-          "carrierIdentifier": null,
-          "custom": false,
-          "deliveryCategory": null,
-          "isRemoved": false,
-          "phone": null,
-          "shippingRateHandle": "shopify-Express-16.25",
-          "source": "shopify",
-          "currentDiscountedPriceSet": {
-            "shopMoney": {
-              "amount": "16.25",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "1500.0",
-              "currencyCode": "INR"
-            }
-          },
-          "discountedPriceSet": {
-            "shopMoney": {
-              "amount": "16.25",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "1500.0",
-              "currencyCode": "INR"
-            }
-          },
-          "originalPriceSet": {
-            "shopMoney": {
-              "amount": "16.25",
-              "currencyCode": "USD"
-            },
-            "presentmentMoney": {
-              "amount": "1500.0",
-              "currencyCode": "INR"
-            }
-          },
-          "discountAllocations": [],
-          "taxLines": [
-            {
-              "title": "California State Tax",
-              "rate": 0.06,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.98",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "90.44",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Los Angeles County District Tax Sp",
-              "rate": 0.03,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.49",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "45.22",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange Co Local Tax Sl",
-              "rate": 0.01,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.16",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "14.77",
-                  "currencyCode": "INR"
-                }
-              }
-            },
-            {
-              "title": "Orange County Tax",
-              "rate": 0.0025,
-              "priceSet": {
-                "shopMoney": {
-                  "amount": "0.04",
-                  "currencyCode": "USD"
-                },
-                "presentmentMoney": {
-                  "amount": "3.69",
-                  "currencyCode": "INR"
-                }
-              }
-            }
-          ]
         }
       ]
     }
@@ -9313,26 +8037,27 @@ This action requires the `read_users` scope on your Shopify credential, because 
 
 ##### Configuration Fields
 
-| Field | Description |
-|------|-------------|
-| Order ID | The order to return items from. (e.g., "gid://shopify/Order/7240844705964") |
-| Return line items → Fulfillment line item ID | Fulfilled item being returned. Use **Get Returnable Items of an Order** to find it. (e.g., "gid://shopify/FulfillmentLineItem/11523498262700") |
-| Return line items → Quantity | Units to return. Cannot exceed the returnable quantity. (e.g., 1) |
-| Return line items → Return reason | **Defective**, **Not as described**, **Wrong item**, **Unwanted**, **Size too small**, **Size too large**, **Color**, **Style**, **Other**, or **Unknown**. Defaults to **Unknown**. |
-| Return line items → Return reason note | Optional free-text detail. (e.g., "Cap is cracked") |
-| Exchange line items (optional) → Variant ID | Replacement variant to send. (e.g., "gid://shopify/ProductVariant/46203847561324") |
-| Exchange line items → Quantity | Units of the replacement. (e.g., 1) |
-| Exchange line items → Applied discount → Description | Optional description of the discount. (e.g., "Exchange goodwill discount") |
-| Exchange line items → Applied discount → Discount value → Fixed amount → Amount | Fixed discount amount. Required together with **Currency code**. (e.g., "10.00") |
-| Exchange line items → Applied discount → Discount value → Fixed amount → Currency code | ISO 4217 currency code for the fixed amount. Required together with **Amount**. (e.g., "USD") |
-| Exchange line items → Applied discount → Discount value → Percentage | Percentage discount. (e.g., 10) |
+| Field                                                                                  | Description                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Order ID                                                                               | The order to return items from. (e.g., "gid://shopify/Order/7240844705964")                                                                                                          |
+| Return line items → Fulfillment line item ID                                           | Fulfilled item being returned. Use **Get Returnable Items of an Order** to find it. (e.g., "gid://shopify/FulfillmentLineItem/11523498262700")                                       |
+| Return line items → Quantity                                                           | Units to return. Cannot exceed the returnable quantity. (e.g., 1)                                                                                                                    |
+| Return line items → Return reason                                                      | **Defective**, **Not as described**, **Wrong item**, **Unwanted**, **Size too small**, **Size too large**, **Color**, **Style**, **Other**, or **Unknown**. Defaults to **Unknown**. |
+| Return line items → Return reason note                                                 | Optional free-text detail. (e.g., "Cap is cracked")                                                                                                                                  |
+| Exchange line items (optional) → Variant ID                                            | Replacement variant to send. (e.g., "gid://shopify/ProductVariant/46203847561324")                                                                                                   |
+| Exchange line items → Quantity                                                         | Units of the replacement. (e.g., 1)                                                                                                                                                  |
+| Exchange line items → Applied discount → Description                                   | Optional description of the discount. (e.g., "Exchange goodwill discount")                                                                                                           |
+| Exchange line items → Applied discount → Discount value → Fixed amount → Amount        | Fixed discount amount. Required together with **Currency code**. (e.g., "10.00")                                                                                                     |
+| Exchange line items → Applied discount → Discount value → Fixed amount → Currency code | ISO 4217 currency code for the fixed amount. Required together with **Amount**. (e.g., "USD")                                                                                        |
+| Exchange line items → Applied discount → Discount value → Percentage                   | Percentage discount. (e.g., 10)                                                                                                                                                      |
 
 :::note
+
 - **Order ID** and **Return line items** are required.
 - Each return line needs **Fulfillment line item ID**, **Quantity** and **Return reason** (defaults to **Unknown**).
 - Each exchange line needs **Variant ID** and **Quantity**.
 - For **Discount value**, use either **Fixed amount** (Amount + Currency code) or **Percentage**, not both.
-:::
+  :::
 
 Click on **Continue**, then click **Run** node.
 
@@ -9404,30 +8129,31 @@ Per Shopify, staff member data needs the `read_users` scope and a Shopify Plus o
 
 ##### Configuration Fields
 
-| Field | Description |
-|------|-------------|
-| Order ID | The order to return items from. (e.g., "gid://shopify/Order/7240844705964") |
-| Return line items → Fulfillment line item ID | Fulfilled item being returned. Use **Get Returnable Items of an Order** to find it. (e.g., "gid://shopify/FulfillmentLineItem/11523498262700") |
-| Return line items → Quantity | Units to return. Cannot exceed the returnable quantity. (e.g., 1) |
-| Return line items → Return reason | **Defective**, **Not as described**, **Wrong item**, **Unwanted**, **Size too small**, **Size too large**, **Color**, **Style**, **Other**, or **Unknown**. Defaults to **Unknown**. |
-| Return line items → Return reason note | Optional free-text detail. (e.g., "Cap is cracked") |
-| Exchange line items (optional) → Variant ID | Replacement variant to send. (e.g., "gid://shopify/ProductVariant/46203847561324") |
-| Exchange line items → Quantity | Units of the replacement. (e.g., 1) |
-| Exchange line items → Applied discount → Description | Optional description of the discount. (e.g., "Exchange goodwill discount") |
-| Exchange line items → Applied discount → Discount value → Fixed amount → Amount | Fixed discount amount. Required together with **Currency code**. (e.g., "10.00") |
-| Exchange line items → Applied discount → Discount value → Fixed amount → Currency code | ISO 4217 currency code for the fixed amount. Required together with **Amount**. (e.g., "USD") |
-| Exchange line items → Applied discount → Discount value → Percentage | Percentage discount. (e.g., 10) |
+| Field                                                                                  | Description                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Order ID                                                                               | The order to return items from. (e.g., "gid://shopify/Order/7240844705964")                                                                                                          |
+| Return line items → Fulfillment line item ID                                           | Fulfilled item being returned. Use **Get Returnable Items of an Order** to find it. (e.g., "gid://shopify/FulfillmentLineItem/11523498262700")                                       |
+| Return line items → Quantity                                                           | Units to return. Cannot exceed the returnable quantity. (e.g., 1)                                                                                                                    |
+| Return line items → Return reason                                                      | **Defective**, **Not as described**, **Wrong item**, **Unwanted**, **Size too small**, **Size too large**, **Color**, **Style**, **Other**, or **Unknown**. Defaults to **Unknown**. |
+| Return line items → Return reason note                                                 | Optional free-text detail. (e.g., "Cap is cracked")                                                                                                                                  |
+| Exchange line items (optional) → Variant ID                                            | Replacement variant to send. (e.g., "gid://shopify/ProductVariant/46203847561324")                                                                                                   |
+| Exchange line items → Quantity                                                         | Units of the replacement. (e.g., 1)                                                                                                                                                  |
+| Exchange line items → Applied discount → Description                                   | Optional description of the discount. (e.g., "Exchange goodwill discount")                                                                                                           |
+| Exchange line items → Applied discount → Discount value → Fixed amount → Amount        | Fixed discount amount. Required together with **Currency code**. (e.g., "10.00")                                                                                                     |
+| Exchange line items → Applied discount → Discount value → Fixed amount → Currency code | ISO 4217 currency code for the fixed amount. Required together with **Amount**. (e.g., "USD")                                                                                        |
+| Exchange line items → Applied discount → Discount value → Percentage                   | Percentage discount. (e.g., 10)                                                                                                                                                      |
 
 :::note
+
 - **Order ID** and **Return line items** are required.
 - Each return line needs **Fulfillment line item ID**, **Quantity** and **Return reason** (defaults to **Unknown**).
 - Each exchange line needs **Variant ID** and **Quantity**.
 - For **Discount value**, use either **Fixed amount** (Amount + Currency code) or **Percentage**, not both.
-:::
+  :::
 
 Click on **Continue**, then click **Run** node.
 
-------------
+---
 
 ##### Result
 
@@ -9511,7 +8237,8 @@ Click on **Continue**, then click **Run** node.
   }
 ]
 ```
------------------
+
+---
 
 #### Process Return
 
