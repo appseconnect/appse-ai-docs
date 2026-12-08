@@ -326,7 +326,7 @@ If you followed all the steps correctly, your credential will be connected succe
 Every application has a pre-defined set of triggers and actions that allow users to perform application-specific activities within the platform. Here is the current Shopify action set available in the platform.
 
 :::note
-Shopify B2B triggers and actions, such as those for companies, company contacts, company locations, catalogs, and price lists, need a store on the Shopify Basic, Grow, Advanced, or Plus plan. They are not available on the Starter or Retail plans.
+Shopify B2B triggers and actions, such as those for companies, company contacts, company locations, catalogs, and price lists, need a store on the Shopify Basic, Grow, Advanced, or Plus plan. They are not available on the Starter or Retail plans. Some B2B features, such as deposits and catalogs assigned directly to a company location, are available only on Shopify Plus. Basic, Grow, and Advanced stores can have up to 3 active catalog assignments to B2B markets. See [Shopify B2B plan features](https://help.shopify.com/en/manual/b2b/getting-started/plan-features).
 :::
 
 <Tabs>
@@ -4203,7 +4203,7 @@ Click on **Continue** button
 | Locale                         | Enter the preferred language of the location. (e.g., "en")                                                                                                                  |
 | External ID                    | Enter a unique ID for the location from your own system. (e.g., "#6279092")                                                                                                 |
 | Note                           | Add a note about the location. (e.g., "Updated the note")                                                                                                                   |
-| Buyer experience configuration | Set the buyer experience settings for the location: **Checkout to draft**, **Editable shipping address**, **Payment terms template ID**, and **Deposit percentage** (1–99). |
+| Buyer experience configuration | Set the buyer experience settings for the location: **Checkout to draft**, **Editable shipping address**, **Payment terms template ID**, and **Deposit percentage** (1–99). Deposits are available only on the Shopify Plus plan. |
 
 :::note
 Company location ID is required. External ID must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value.
