@@ -326,7 +326,7 @@ If you followed all the steps correctly, your credential will be connected succe
 Every application has a pre-defined set of triggers and actions that allow users to perform application-specific activities within the platform. Here is the current Shopify action set available in the platform.
 
 :::note
-Shopify B2B triggers and actions, such as those for companies, company contacts, company locations, catalogs, and price lists, need a store on the Shopify Basic, Grow, Advanced, or Plus plan. They are not available on the Starter or Retail plans. Some B2B features, such as deposits and catalogs assigned directly to a company location, are available only on Shopify Plus. Basic, Grow, and Advanced stores can have up to 3 active catalog assignments to B2B markets. See [Shopify B2B plan features](https://help.shopify.com/en/manual/b2b/getting-started/plan-features).
+Shopify B2B triggers and actions, such as those for companies, company contacts, company locations, catalogs, and price lists, need a store on the Shopify Basic, Grow, Advanced, or Plus plan. They are not available on the Starter or Retail plans. Some B2B features, such as deposits and catalogs assigned directly to a company location, are available only on Shopify Plus. Basic, Grow, and Advanced stores can have up to 3 active catalog assignments to B2B markets. See <a href="https://help.shopify.com/en/manual/b2b/getting-started/plan-features" style={{color: 'var(--ifm-link-color)', fontWeight: 600, textDecoration: 'underline', textDecorationColor: 'var(--ifm-link-color)'}}>Shopify B2B plan features</a>.
 :::
 
 <Tabs>
