@@ -2,6 +2,7 @@
 title: "QuickBooks"
 description: Step-by-step guide to set up QuickBooks credentials and automate financial workflows in appse ai.
 slug: /app-integrations/quickbooks/
+unlisted: true
 ---
 
 import Tabs from '@theme/Tabs';
