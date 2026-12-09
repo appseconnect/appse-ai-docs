@@ -360,4 +360,4 @@ The following rules must be respected for a schema to function correctly.
 
 ## Support
 
-Need help? Contact our support team at hello@appse.ai
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

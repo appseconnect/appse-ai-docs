@@ -877,4 +877,9 @@ A failed Sage X3 call can originate from four different layers, each with its ow
 
 - [Sage X3 SOAP Web Services Documentation](https://online-help.sagex3.com/erp/12/en-us/Content/V7DEV/api-guide_soap-web-services.html)
 - [Classic SOAP Pools Configuration](https://online-help.sagex3.com/erp/12/en-us/Content/V7DEV/administration-reference_soapClassicPool.html)
-- Technical specification: `arise-specs/handbook/engineering/specs/sagex3-connector/`
+
+---
+
+## Support
+
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

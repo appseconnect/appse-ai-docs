@@ -53,6 +53,6 @@ Once you've filled in the necessary fields, click **"Save"** to store and verify
 
 ---
 
-## Need Help?
+## Support
 
-If you're unsure about any field or face connection issues, reach out to our support team at hello@appse.ai
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

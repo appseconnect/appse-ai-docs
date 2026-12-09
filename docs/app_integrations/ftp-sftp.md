@@ -258,4 +258,4 @@ Deletes a file or folder from the remote server.
 
 ## Support
 
-Need help? Contact our support team at hello@appse.ai
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

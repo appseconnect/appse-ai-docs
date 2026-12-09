@@ -88,4 +88,4 @@ Here is a list of the available actions for Eden AI:
 
 ## Support
 
-Need help? Contact our support team at [hello@appse.ai](mailto:hello@appse.ai)
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

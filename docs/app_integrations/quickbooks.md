@@ -249,4 +249,4 @@ Here is the list of available actions in QuickBooks:
 
 ## Support
 
-If you need assistance, contact the appse ai support team at [hello@appse.ai](mailto:hello@appse.ai).
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

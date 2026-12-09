@@ -186,4 +186,4 @@ Uploaded credentials and connection details are confidential. Use a dedicated, l
 
 ## Support
 
-Need help? Contact the support team at [support@appse.ai](mailto:support@appse.ai)
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

@@ -121,7 +121,7 @@ Once configured, your actor will execute and return the results to your workflow
 
 ---
 
-## Need Help?
+## Support
 
-If you’re unsure about any field or face connection issues, reach out to our support team at hello@appse.ai
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).
 

@@ -156,4 +156,4 @@ Performs semantic search over records in a namespace using a natural-language **
 
 ## Support
 
-Need help? Contact the support team at [support@appse.ai](mailto:support@appse.ai)
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

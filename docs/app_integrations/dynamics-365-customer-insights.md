@@ -131,4 +131,4 @@ The following tables outline the available triggers and actions for Microsoft Dy
 
 ## Support
 
-Need help? Contact our support team at [hello@appse.ai](mailto:hello@appse.ai)
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).
