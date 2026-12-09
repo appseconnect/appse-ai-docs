@@ -362,22 +362,7 @@ Type **Cat** in the **Action event** search (1) to find both category actions (2
 Search and list actions return one page at a time. To get the next page, pass the `next_page_token` from the previous call into **Next page token**. Leave it empty for the first page. TikTok Shop allows a **Page size** of 1 to 100.
 :::
 
-### Check Your Workflow Runs
-
-To see what a TikTok Shop trigger or action did, go to **Workflows** and click **View executions** (1) next to the workflow.
-
-<img src="/img/credentials/tiktok-shop/view-executions-tiktok-shop.png" alt="appse ai TikTok Shop view workflow executions" width="700"/>
-
-The workflow opens with its run history:
-
-1. **List of Executions** shows each run, newest first, with its status (**Executed successfully** or **Failed**), start time in UTC, and duration (1).
-2. Each step on the canvas shows its status for the run (2).
-3. For a failed run, click **Resync** (3) to run it again, for example after you fix the credential or the step's input.
-
-<img src="/img/credentials/tiktok-shop/execution-history-tiktok-shop.png" alt="appse ai TikTok Shop workflow execution history" width="700"/>
-
----
 
 ## Support
 
-Need help? Contact our support team at [support@appse.ai](mailto:support@appse.ai)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)
