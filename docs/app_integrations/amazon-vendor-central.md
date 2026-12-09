@@ -120,4 +120,4 @@ Here is a list of the available triggers and actions for Amazon Vendor Central:
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

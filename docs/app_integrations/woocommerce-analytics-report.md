@@ -140,4 +140,4 @@ Here is the list of available actions for WooCommerce Analytics Report:
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

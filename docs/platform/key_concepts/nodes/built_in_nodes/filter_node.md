@@ -165,4 +165,4 @@ Use the Filter node when you want only matching records to continue in a single 
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

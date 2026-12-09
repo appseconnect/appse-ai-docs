@@ -199,4 +199,4 @@ The **Search records** action needs these read scopes on the connection: `produc
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

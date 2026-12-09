@@ -123,4 +123,4 @@ Your Slack App must be a member of a channel before it can post to it or read fr
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

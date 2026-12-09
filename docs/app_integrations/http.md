@@ -1124,4 +1124,4 @@ After configuring it properly, you can continue to get the output. After correct
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

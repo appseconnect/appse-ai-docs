@@ -5828,4 +5828,4 @@ Click on the **Continue** button, then **Run** the node.
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

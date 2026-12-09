@@ -298,4 +298,4 @@ Free text only works inside the **24-hour customer service window**. Use **Send 
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).

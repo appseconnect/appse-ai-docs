@@ -53,6 +53,6 @@ If you try to **import a workflow** while another workflow is already present on
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).
 
 ---

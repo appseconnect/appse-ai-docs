@@ -389,4 +389,4 @@ If the connector is still **Offline** after the restart:
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).
