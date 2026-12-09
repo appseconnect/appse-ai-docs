@@ -2,6 +2,7 @@
 title: "TikTok Shop"
 description: Step-by-step guide to set up TikTok Shop credentials and automate order, product, inventory, fulfillment, and finance workflows in appse ai.
 slug: /app-integrations/tiktok-shop/
+unlisted: true
 ---
 
 import Tabs from '@theme/Tabs';
