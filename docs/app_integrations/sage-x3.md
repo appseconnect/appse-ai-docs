@@ -883,4 +883,4 @@ A failed Sage X3 call can originate from four different layers, each with its ow
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

@@ -170,4 +170,4 @@ Search results are near-real-time, not immediately consistent — a record creat
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

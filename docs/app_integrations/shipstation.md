@@ -81,4 +81,4 @@ Every application has a pre-defined set of triggers and actions that allow users
 
 ## Support
 
-Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

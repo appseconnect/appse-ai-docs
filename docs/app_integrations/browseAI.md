@@ -86,4 +86,4 @@ Here is the available action for Browse AI:
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

@@ -142,6 +142,6 @@ With your Airtable credential configured, you can perform various operations:
 
 ---
 
-## Need Help?
+## Support
 
-If you're unsure about any field or face connection issues, reach out to our support team at support@appseconnect.com
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

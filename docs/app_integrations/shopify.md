@@ -7966,4 +7966,4 @@ Every order is created with `PENDING` payment. The tool writes to the store and 
 
 ## Support
 
-Need help? Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

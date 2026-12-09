@@ -211,4 +211,4 @@ Here is the list of available actions for PrestaShop, grouped by area.
 
 ## Support
 
-Need help? Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

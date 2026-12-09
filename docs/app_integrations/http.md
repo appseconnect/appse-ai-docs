@@ -1119,3 +1119,9 @@ After configuring it properly, you can continue to get the output. After correct
 <img src="\img\credentials\http\basic-auth\put\output.png" alt="output" width="500"/>
   </TabItem>
   </Tabs>
+
+---
+
+## Support
+
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

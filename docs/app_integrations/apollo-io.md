@@ -151,4 +151,4 @@ Treat your API key like a password. Do not share it publicly or commit it to sou
 
 ## Support
 
-Need help? Contact our support team at **support@appseconnect.com**
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

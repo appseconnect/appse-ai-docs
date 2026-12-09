@@ -1214,4 +1214,4 @@ Click on **Continue**, then **Run** node.
 </Tabs>
 
 ## Support
-If you are unsure about any field or face connection issues, reach out to our support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

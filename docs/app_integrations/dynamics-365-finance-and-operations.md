@@ -194,4 +194,4 @@ No. OAuth 2.0 authorization is handled internally by appse ai for both authentic
 
 ## Support
 
-Need help? Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

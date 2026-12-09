@@ -248,4 +248,4 @@ Here is the list of available actions in QuickBooks:
 
 ## Support
 
-If you need assistance, contact the appse ai support team at [support@appseconnect.com](mailto:support@appseconnect.com).
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

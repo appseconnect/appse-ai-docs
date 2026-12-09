@@ -346,4 +346,4 @@ CreateDate > '2026-05-05' AND Status = 'O'
 
 ## Support
 
-Need help? Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).

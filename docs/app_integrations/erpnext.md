@@ -192,4 +192,4 @@ Tools expose ERPNext operations to the AI layer so an agent can call them direct
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com).
