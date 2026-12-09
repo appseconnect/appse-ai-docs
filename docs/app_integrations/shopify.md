@@ -326,7 +326,7 @@ If you followed all the steps correctly, your credential will be connected succe
 Every application has a pre-defined set of triggers and actions that allow users to perform application-specific activities within the platform. Here is the current Shopify action set available in the platform.
 
 :::note
-Shopify B2B triggers and actions, such as those for companies, company contacts, company locations, catalogs, and price lists, need a store on the Shopify Basic, Grow, Advanced, or Plus plan. They are not available on the Starter or Retail plans. Some B2B features, such as deposits and catalogs assigned directly to a company location, are available only on Shopify Plus. Basic, Grow, and Advanced stores can have up to 3 active catalog assignments to B2B markets. See <a href="https://help.shopify.com/en/manual/b2b/getting-started/plan-features" style={{color: 'var(--ifm-link-color)', fontWeight: 600, textDecoration: 'underline', textDecorationColor: 'var(--ifm-link-color)'}}>Shopify B2B plan features</a>.
+Shopify B2B triggers and actions, such as those for companies, company contacts, company locations, catalogs, and price lists, need a store on the Shopify Basic, Grow, Advanced, or Plus plan. They are not available on the Starter or Retail plans. Some B2B features, such as deposits and catalogs assigned directly to a company location, are available only on Shopify Plus. Basic, Grow, and Advanced stores can have up to 3 active catalog assignments to B2B markets. See [Shopify B2B plan features](https://help.shopify.com/en/manual/b2b/getting-started/plan-features).
 :::
 
 <Tabs>
@@ -4067,7 +4067,7 @@ Click on **Continue** button
 | Note        | Add a note about the company. (e.g., "Company Note Updated")                                      |
 
 :::note
-Company ID is required. External ID must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value.
+Company ID is required. External ID must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value. Add a field only when you want to change its value.
 :::
 
 Click on **Continue**, then click **Run** node.
@@ -4136,7 +4136,7 @@ Click on **Continue** button
 | Locale             | Enter the preferred locale of the contact. (e.g., "en")                                                          |
 
 :::note
-Company contact ID is required. Email must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value.
+Company contact ID is required. Email must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value. Add a field only when you want to change its value.
 :::
 
 Click on **Continue**, then click **Run** node.
@@ -4206,7 +4206,7 @@ Click on **Continue** button
 | Buyer experience configuration | Set the buyer experience settings for the location: **Checkout to draft**, **Editable shipping address**, **Payment terms template ID**, and **Deposit percentage** (1–99). Deposits are available only on the Shopify Plus plan. |
 
 :::note
-Company location ID is required. External ID must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value.
+Company location ID is required. External ID must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value. Add a field only when you want to change its value.
 :::
 
 Click on **Continue**, then click **Run** node.
@@ -4241,7 +4241,7 @@ In this example, **Company location ID** is set to the location to update, and t
         "companyName": "AMT Pvt Ltd",
         "firstName": "Jordan",
         "lastName": "Gupta",
-        "recipient": "Receiving Department",
+        "recipient": "Accounts Payable",
         "zip": "32256",
         "phone": "+15555550151",
         "province": "Florida",
@@ -4254,7 +4254,7 @@ In this example, **Company location ID** is set to the location to update, and t
         "companyName": "AMT Pvt Ltd",
         "firstName": "Jordan",
         "lastName": "Lee",
-        "recipient": "Accounts Payable",
+        "recipient": "Receiving Department",
         "zip": "32202",
         "phone": "+15555550152",
         "province": "Florida",
@@ -4315,7 +4315,7 @@ Click on **Continue** button
 | Phone               | Enter the phone number of the address. (e.g., "+12125550147")                                                                                                     |
 
 :::note
-Company location ID and Address to update are required. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value. Each run updates one address. To update both the shipping and billing addresses, run the action twice.
+Company location ID and Address to update are required. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value. Add a field only when you want to change its value. Each run updates one address. To update both the shipping and billing addresses, run the action twice.
 :::
 
 Click on **Continue**, then click **Run** node.
