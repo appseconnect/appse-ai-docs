@@ -1,6 +1,7 @@
 ---
 title: "Freshsales"
 slug: /app-integrations/freshsales/
+unlisted: true
 ---
 
 Freshsales is an AI-powered CRM platform by Freshworks that helps businesses manage contacts, accounts, deals, tasks, and products in one place. Integrating Freshsales into appse ai enables you to automate your sales workflows — from triggering actions when new contacts, accounts, or deals are created, to managing tasks and products directly from your workflows and agents.
