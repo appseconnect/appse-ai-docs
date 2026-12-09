@@ -41,7 +41,9 @@ Both credential types ask for your **Shop code**. This is a short code such as `
 
 <img src="/img/credentials/tiktok-shop/find-shop-code-seller-center.png" alt="appse ai TikTok Shop shop code in the Seller Center shop menu" width="450"/>
 
-You can also find the shop code in Seller Center under **Settings** > **Set up shop**.
+You can also find it in Seller Center under **Settings**: open **Set up shop** (1), and the **Shop Code** is shown under your shop name (2).
+
+<img src="/img/credentials/tiktok-shop/find-shop-code-settings-tiktok-shop.png" alt="appse ai TikTok Shop shop code on the Seller Center Set up shop page" width="700"/>
 
 appse ai uses this code to choose the right shop after you authorize, so it must match a shop on the TikTok account you sign in with.
 
@@ -63,25 +65,25 @@ The Public app works only for shops that sell in the **United States**. For UK, 
 
 #### 1. Open the Credential Form
 
-Go to **Credentials** and click **Add Credentials** (1). Under **Select App**, search for **TikTok** (2) and choose **TikTok Shop** (3).
+Go to **Credentials** and click **Add Credentials** at the top right. Under **Select App**, search for **TikTok** (1) and choose **TikTok Shop** (2).
 
-<img src="/img/credentials/tiktok-shop/select-app-tiktok-shop.png" alt="appse ai TikTok Shop select app" width="700"/>
+<img src="/img/credentials/tiktok-shop/select-app-tiktok-shop.png" alt="appse ai TikTok Shop select app" width="450"/>
 
 Under **Select Authentication**, pick **Public app for US shops (Recommended)**.
 
-<img src="/img/credentials/tiktok-shop/select-public-app-tiktok-shop.png" alt="appse ai TikTok Shop select Public app credential" width="700"/>
+<img src="/img/credentials/tiktok-shop/select-public-app-tiktok-shop.png" alt="appse ai TikTok Shop select Public app credential" width="365"/>
 
 #### 2. Enter Your Shop Code
 
 On **Configure Credentials**, enter a **Connection Name** (1) and paste the **Shop code** you copied from Seller Center (2).
 
-<img src="/img/credentials/tiktok-shop/enter-shop-code-public-app-tiktok-shop.png" alt="appse ai TikTok Shop enter shop code" width="700"/>
+<img src="/img/credentials/tiktok-shop/enter-shop-code-public-app-tiktok-shop.png" alt="appse ai TikTok Shop enter shop code" width="450"/>
 
 #### 3. Save and Authorize
 
 Click **Save & Authorize**. TikTok opens in a new window.
 
-<img src="/img/credentials/tiktok-shop/click-save-authorize-public-app-tiktok-shop.png" alt="appse ai TikTok Shop Public app save and authorize button" width="700"/>
+<img src="/img/credentials/tiktok-shop/click-save-authorize-public-app-tiktok-shop.png" alt="appse ai TikTok Shop Public app save and authorize button" width="450"/>
 
 #### 4. Log In to TikTok
 
@@ -173,18 +175,18 @@ Then click **Manage scope** (4). Search for each scope by name (1) and turn it o
 
 :::note
 - If you add a scope after connecting, reconnect the credential in appse ai. TikTok only grants the new scope after the shop authorizes again.
-- Until TikTok reviews your custom app, it is a beta app limited to 25 authorized shops.
+- Until TikTok reviews your custom app, it is a beta app. Beta apps are limited to 25 authorized users.
 :::
 
 #### 3. Open the Credential Form
 
-Go to **Credentials** and click **Add Credentials** (1). Under **Select App**, search for **TikTok** (2) and choose **TikTok Shop** (3).
+Go to **Credentials** and click **Add Credentials** at the top right. Under **Select App**, search for **TikTok** (1) and choose **TikTok Shop** (2).
 
-<img src="/img/credentials/tiktok-shop/select-app-tiktok-shop.png" alt="appse ai TikTok Shop select app" width="700"/>
+<img src="/img/credentials/tiktok-shop/select-app-tiktok-shop.png" alt="appse ai TikTok Shop select app" width="450"/>
 
 Under **Select Authentication**, pick **Custom app, any region**.
 
-<img src="/img/credentials/tiktok-shop/select-custom-app-tiktok-shop.png" alt="appse ai TikTok Shop select Custom app credential" width="700"/>
+<img src="/img/credentials/tiktok-shop/select-custom-app-tiktok-shop.png" alt="appse ai TikTok Shop select Custom app credential" width="365"/>
 
 #### 4. Enter a Name, Region, and App Key
 
@@ -259,7 +261,7 @@ Here is a list of the available triggers and actions for TikTok Shop:
 All triggers below are **polling-based**: appse ai periodically checks TikTok Shop for new or changed records since the last run. Each trigger asks for:
 
 - **Fetch … since**: the date and time to start from. Pick a time a few minutes in the past. Changing it after the workflow is live has no effect.
-- **… per check**: how many records to read on each check. Keep the default (the maximum TikTok Shop allows) so records created in the same second are not missed.
+- **… per check**: how many records to read on each check. Set it to the maximum TikTok Shop allows, 100 (50 for **Order returned**), so records created in the same second are not missed.
 
 To add a trigger, open the TikTok Shop node in your workflow:
 
@@ -281,7 +283,7 @@ To add a trigger, open the TikTok Shop node in your workflow:
 
 **Products**
 
-- **Product status changed**: Starts the workflow when TikTok Shop changes a product's status. Pick **Any status**, **Live (approved)**, **Failed review**, **In review**, **Deactivated by seller**, **Deactivated by TikTok Shop**, **Frozen**, or **Deleted**. To see why a product failed review, add a **Get product** step after this trigger. Keep **Products per check** at 100: if more products change between two checks than this number, some changes can be missed.
+- **Product status changed**: Starts the workflow when TikTok Shop changes a product's status. Pick **Any status**, **Live (approved)**, **Failed review**, **In review**, **Deactivated by seller**, **Deactivated by TikTok Shop**, **Frozen**, or **Deleted**. To see why a product failed review, add a **Get product** step after this trigger. Set **Products per check** to 100: if more products change between two checks than this number, some changes can be missed.
 
 **Finance**
 
@@ -363,7 +365,8 @@ Type **Cat** in the **Action event** search (1) to find both category actions (2
 Search and list actions return one page at a time. To get the next page, pass the `next_page_token` from the previous call into **Next page token**. Leave it empty for the first page. TikTok Shop allows a **Page size** of 1 to 100.
 :::
 
+---
 
 ## Support
 
-Need help? Contact our support team at [support@appseconnect.com](mailto:support@appseconnect.com)
+Contact the support team at [support@appseconnect.com](mailto:support@appseconnect.com).
