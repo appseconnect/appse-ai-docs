@@ -325,6 +325,10 @@ If you followed all the steps correctly, your credential will be connected succe
 
 Every application has a pre-defined set of triggers and actions that allow users to perform application-specific activities within the platform. Here is the current Shopify action set available in the platform.
 
+:::note
+Shopify B2B triggers and actions, such as those for companies, company contacts, company locations, catalogs, and price lists, need a store on the Shopify Basic, Grow, Advanced, or Plus plan. They are not available on the Starter or Retail plans. Some B2B features, such as deposits and catalogs assigned directly to a company location, are available only on Shopify Plus. Basic, Grow, and Advanced stores can have up to 3 active catalog assignments to B2B markets. See [Shopify B2B plan features](https://help.shopify.com/en/manual/b2b/getting-started/plan-features).
+:::
+
 <Tabs>
 
 <TabItem value="triggers" label="Triggers" default>
@@ -896,7 +900,7 @@ The configuration fields are the same for all triggers — refer to the screensh
                     "address": {
                       "address1": "California",
                       "address2": "APT",
-                      "city": "California",
+                      "city": "Los Angeles",
                       "province": "California",
                       "country": "United States",
                       "zip": "00029"
@@ -1008,7 +1012,7 @@ The configuration fields are the same for all triggers — refer to the screensh
                     "address": {
                       "address1": "California",
                       "address2": "APT",
-                      "city": "California",
+                      "city": "Los Angeles",
                       "province": "California",
                       "country": "United States",
                       "zip": "00029"
@@ -1078,166 +1082,626 @@ The configuration fields are the same for all triggers — refer to the screensh
 [
   {
     "billingAddress": {
-      "id": "gid://shopify/MailingAddress/12566611820716?model_name=Address",
-      "firstName": "Shawn",
-      "lastName": "Michel",
+      "id": "gid://shopify/MailingAddress/25009566253303?model_name=Address",
+      "firstName": "Alex",
+      "lastName": "Morgan",
       "company": null,
-      "address1": "New Street",
-      "address2": "New APT 01",
-      "city": "New Town",
-      "country": "India",
-      "countryCodeV2": "IN",
-      "zip": "700156",
-      "province": "West Bengal",
-      "provinceCode": "WB"
+      "address1": "",
+      "address2": null,
+      "city": "",
+      "countryCodeV2": "US",
+      "zip": null,
+      "province": null,
+      "provinceCode": null,
+      "phone": null
     },
     "shippingAddress": {
-      "id": "gid://shopify/MailingAddress/12566611787948?model_name=Address",
-      "firstName": "Shawn",
-      "lastName": "Michel",
+      "id": "gid://shopify/MailingAddress/25009566220535?model_name=Address",
+      "firstName": "Alex",
+      "lastName": "Morgan",
       "company": null,
-      "address1": "New Street",
-      "address2": "New APT 01",
-      "city": "New Town",
-      "country": "India",
-      "countryCodeV2": "IN",
-      "zip": "700156",
-      "province": "West Bengal",
-      "provinceCode": "WB"
+      "address1": "ABC apartment",
+      "address2": "AL Block",
+      "city": "Los Angeles",
+      "countryCodeV2": "US",
+      "zip": "90011",
+      "province": "California",
+      "provinceCode": "CA",
+      "phone": "+15555550147"
     },
     "tags": [],
     "metafields": {
       "nodes": []
     },
     "customer": {
-      "id": "gid://shopify/Customer/7703263445164",
-      "firstName": "Don",
-      "lastName": "Max",
-      "displayName": "Don Max",
-      "phone": "+919988779898",
-      "email": "shawn.michel@yopmail.com",
+      "id": "gid://shopify/Customer/10468887789815",
+      "firstName": "Alex",
+      "lastName": "Morgan",
+      "displayName": "Alex Morgan",
+      "defaultPhoneNumber": null,
+      "defaultEmailAddress": {
+        "emailAddress": "alex.morgan@yopmail.com"
+      },
       "addresses": [
         {
-          "id": "gid://shopify/MailingAddress/9034324672684?model_name=CustomerAddress",
-          "address1": "New Street",
-          "address2": "New APT 01",
-          "city": "Los Angeles",
-          "country": "United States",
+          "id": "gid://shopify/MailingAddress/12807515570423?model_name=CustomerAddress",
+          "address1": null,
+          "address2": null,
+          "city": null,
           "countryCodeV2": "US",
-          "firstName": "Shawn",
-          "lastName": "Michel",
-          "name": "Shawn Michel",
-          "phone": "+11234512345",
+          "firstName": "Alex",
+          "lastName": "Morgan",
+          "name": "Alex Morgan",
+          "phone": null,
+          "province": null,
+          "provinceCode": null,
+          "zip": null
+        },
+        {
+          "id": "gid://shopify/MailingAddress/13127585923319?model_name=CustomerAddress",
+          "address1": "ABC apartment",
+          "address2": "AL Block",
+          "city": "Los Angeles",
+          "countryCodeV2": "US",
+          "firstName": "Alex",
+          "lastName": "Morgan",
+          "name": "Alex Morgan",
+          "phone": "+15555550147",
           "province": "California",
           "provinceCode": "CA",
-          "zip": "90001"
+          "zip": "90011"
         }
       ],
       "defaultAddress": {
-        "id": "gid://shopify/MailingAddress/9034324672684?model_name=CustomerAddress",
-        "address1": "New Street",
-        "address2": "New APT 01",
+        "id": "gid://shopify/MailingAddress/13127585923319?model_name=CustomerAddress",
+        "address1": "ABC apartment",
+        "address2": "AL Block",
         "city": "Los Angeles",
-        "country": "United States",
         "countryCodeV2": "US",
-        "firstName": "Shawn",
-        "lastName": "Michel",
-        "name": "Shawn Michel",
-        "phone": "+11234512345",
+        "firstName": "Alex",
+        "lastName": "Morgan",
+        "name": "Alex Morgan",
+        "phone": "+15555550147",
         "province": "California",
         "provinceCode": "CA",
-        "zip": "90001"
+        "zip": "90011"
       }
     },
-    "id": "gid://shopify/Order/6012594225324",
-    "name": "#1001",
-    "createdAt": "2024-05-27T06:01:08Z",
+    "id": "gid://shopify/Order/8238230241527",
+    "name": "#1024",
+    "note": null,
+    "createdAt": "2026-12-02T10:54:05Z",
     "currencyCode": "USD",
-    "displayFinancialStatus": "REFUNDED",
-    "email": "shawn.michel@yopmail.com",
+    "displayFinancialStatus": "PAID",
+    "displayFulfillmentStatus": "UNFULFILLED",
+    "legacyResourceId": "8238230241527",
+    "email": "alex.morgan@yopmail.com",
     "fullyPaid": true,
-    "updatedAt": "2024-07-08T12:53:40Z",
+    "updatedAt": "2026-12-02T10:54:07Z",
     "paymentTerms": null,
     "currentSubtotalPriceSet": {
+      "shopMoney": {
+        "amount": "602.33",
+        "currencyCode": "USD"
+      },
       "presentmentMoney": {
-        "amount": "0.0"
+        "amount": "55590.0",
+        "currencyCode": "INR"
+      }
+    },
+    "totalPriceSet": {
+      "shopMoney": {
+        "amount": "682.0",
+        "currencyCode": "USD"
+      },
+      "presentmentMoney": {
+        "amount": "62942.98",
+        "currencyCode": "INR"
+      }
+    },
+    "totalShippingPriceSet": {
+      "shopMoney": {
+        "amount": "16.25",
+        "currencyCode": "USD"
+      },
+      "presentmentMoney": {
+        "amount": "1500.0",
+        "currencyCode": "INR"
       }
     },
     "transactions": [
       {
-        "id": "gid://shopify/OrderTransaction/7215226421420",
+        "id": "gid://shopify/OrderTransaction/10402448933111",
         "gateway": "manual",
         "paymentIcon": {
           "altText": "other"
         },
         "accountNumber": "",
         "amountSet": {
+          "shopMoney": {
+            "amount": "682.02",
+            "currencyCode": "USD"
+          },
           "presentmentMoney": {
-            "amount": "100.0"
-          }
-        }
-      },
-      {
-        "id": "gid://shopify/OrderTransaction/7325794861228",
-        "gateway": "manual",
-        "paymentIcon": {
-          "altText": "unknown"
-        },
-        "accountNumber": "",
-        "amountSet": {
-          "presentmentMoney": {
-            "amount": "100.0"
+            "amount": "62942.98",
+            "currencyCode": "INR"
           }
         }
       }
     ],
     "totalDiscountsSet": {
+      "shopMoney": {
+        "amount": "106.29",
+        "currencyCode": "USD"
+      },
       "presentmentMoney": {
-        "amount": "0.0"
+        "amount": "9810.0",
+        "currencyCode": "INR"
       }
     },
     "discountApplications": {
-      "nodes": []
+      "nodes": [
+        {
+          "allocationMethod": "ACROSS",
+          "index": 0,
+          "targetSelection": "ALL",
+          "targetType": "LINE_ITEM",
+          "value": {
+            "__typename": "PricingPercentageValue",
+            "percentage": 15
+          }
+        }
+      ]
     },
     "lineItems": {
       "nodes": [
         {
-          "id": "gid://shopify/LineItem/14588819210412",
-          "sku": "AM-A-01",
-          "quantity": 1,
-          "title": "SM Anchor 10A",
-          "name": "SM Anchor 10A",
+          "id": "gid://shopify/LineItem/20515056877815",
+          "sku": "JSUI82900",
+          "quantity": 6,
+          "title": "Coffee Mug",
+          "name": "Coffee Mug - 1 / Small",
+          "variant": {
+            "id": "gid://shopify/ProductVariant/50871852728567"
+          },
           "originalUnitPriceSet": {
+            "shopMoney": {
+              "amount": "53.09",
+              "currencyCode": "USD"
+            },
             "presentmentMoney": {
-              "amount": "100.0"
+              "amount": "4900.0",
+              "currencyCode": "INR"
             }
           },
-          "taxLines": []
+          "discountedUnitPriceAfterAllDiscountsSet": {
+            "shopMoney": {
+              "amount": "45.13",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "4165.0",
+              "currencyCode": "INR"
+            }
+          },
+          "discountedTotalSet": {
+            "shopMoney": {
+              "amount": "318.54",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "29400.0",
+              "currencyCode": "INR"
+            }
+          },
+          "taxLines": [
+            {
+              "title": "California State Tax",
+              "rate": 0.06,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "16.25",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "1499.7",
+                  "currencyCode": "INR"
+                }
+              }
+            },
+            {
+              "title": "Los Angeles County District Tax Sp",
+              "rate": 0.03,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "8.12",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "749.39",
+                  "currencyCode": "INR"
+                }
+              }
+            },
+            {
+              "title": "Orange Co Local Tax Sl",
+              "rate": 0.01,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "2.71",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "250.1",
+                  "currencyCode": "INR"
+                }
+              }
+            },
+            {
+              "title": "Orange County Tax",
+              "rate": 0.0025,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "0.68",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "62.76",
+                  "currencyCode": "INR"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/LineItem/20515056910583",
+          "sku": "C00014",
+          "quantity": 4,
+          "title": "Laptop case",
+          "name": "Laptop case",
+          "variant": {
+            "id": "gid://shopify/ProductVariant/52156198617335"
+          },
+          "originalUnitPriceSet": {
+            "shopMoney": {
+              "amount": "97.52",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "9000.0",
+              "currencyCode": "INR"
+            }
+          },
+          "discountedUnitPriceAfterAllDiscountsSet": {
+            "shopMoney": {
+              "amount": "82.9",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "7650.0",
+              "currencyCode": "INR"
+            }
+          },
+          "discountedTotalSet": {
+            "shopMoney": {
+              "amount": "390.08",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "36000.0",
+              "currencyCode": "INR"
+            }
+          },
+          "taxLines": [
+            {
+              "title": "California State Tax",
+              "rate": 0.06,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "19.89",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "1835.63",
+                  "currencyCode": "INR"
+                }
+              }
+            },
+            {
+              "title": "Los Angeles County District Tax Sp",
+              "rate": 0.03,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "9.95",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "918.28",
+                  "currencyCode": "INR"
+                }
+              }
+            },
+            {
+              "title": "Orange Co Local Tax Sl",
+              "rate": 0.01,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "3.32",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "306.4",
+                  "currencyCode": "INR"
+                }
+              }
+            },
+            {
+              "title": "Orange County Tax",
+              "rate": 0.0025,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "0.83",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "76.6",
+                  "currencyCode": "INR"
+                }
+              }
+            }
+          ]
         }
       ]
     },
     "fulfillmentOrders": {
       "nodes": [
         {
-          "id": "gid://shopify/FulfillmentOrder/6961387962540",
+          "id": "gid://shopify/FulfillmentOrder/9338731561207",
           "lineItems": {
             "nodes": [
               {
-                "id": "gid://shopify/FulfillmentOrderLineItem/14723974693036"
+                "id": "gid://shopify/FulfillmentOrderLineItem/20696048894199"
+              },
+              {
+                "id": "gid://shopify/FulfillmentOrderLineItem/20696048926967"
               }
             ]
           }
         }
       ]
     },
-    "taxLines": [],
+    "taxLines": [
+      {
+        "title": "California State Tax",
+        "rate": 0.06
+      },
+      {
+        "title": "Los Angeles County District Tax Sp",
+        "rate": 0.03
+      },
+      {
+        "title": "Orange Co Local Tax Sl",
+        "rate": 0.01
+      },
+      {
+        "title": "Orange County Tax",
+        "rate": 0.0025
+      }
+    ],
     "currentTotalTaxSet": {
+      "shopMoney": {
+        "amount": "63.42",
+        "currencyCode": "USD"
+      },
       "presentmentMoney": {
-        "amount": "0.0"
+        "amount": "5852.98",
+        "currencyCode": "INR"
       }
     },
+    "shippingLine": {
+      "id": "gid://shopify/ShippingLine/6992411951351",
+      "code": "Express",
+      "title": "Express",
+      "carrierIdentifier": null,
+      "custom": false,
+      "deliveryCategory": null,
+      "isRemoved": false,
+      "phone": null,
+      "shippingRateHandle": "shopify-Express-16.25",
+      "source": "shopify",
+      "currentDiscountedPriceSet": {
+        "shopMoney": {
+          "amount": "16.25",
+          "currencyCode": "USD"
+        },
+        "presentmentMoney": {
+          "amount": "1500.0",
+          "currencyCode": "INR"
+        }
+      },
+      "discountedPriceSet": {
+        "shopMoney": {
+          "amount": "16.25",
+          "currencyCode": "USD"
+        },
+        "presentmentMoney": {
+          "amount": "1500.0",
+          "currencyCode": "INR"
+        }
+      },
+      "originalPriceSet": {
+        "shopMoney": {
+          "amount": "16.25",
+          "currencyCode": "USD"
+        },
+        "presentmentMoney": {
+          "amount": "1500.0",
+          "currencyCode": "INR"
+        }
+      },
+      "discountAllocations": [],
+      "taxLines": [
+        {
+          "title": "California State Tax",
+          "rate": 0.06,
+          "priceSet": {
+            "shopMoney": {
+              "amount": "0.98",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "90.44",
+              "currencyCode": "INR"
+            }
+          }
+        },
+        {
+          "title": "Los Angeles County District Tax Sp",
+          "rate": 0.03,
+          "priceSet": {
+            "shopMoney": {
+              "amount": "0.49",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "45.22",
+              "currencyCode": "INR"
+            }
+          }
+        },
+        {
+          "title": "Orange Co Local Tax Sl",
+          "rate": 0.01,
+          "priceSet": {
+            "shopMoney": {
+              "amount": "0.16",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "14.77",
+              "currencyCode": "INR"
+            }
+          }
+        },
+        {
+          "title": "Orange County Tax",
+          "rate": 0.0025,
+          "priceSet": {
+            "shopMoney": {
+              "amount": "0.04",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "3.69",
+              "currencyCode": "INR"
+            }
+          }
+        }
+      ]
+    },
     "shippingLines": {
-      "nodes": []
+      "nodes": [
+        {
+          "id": "gid://shopify/ShippingLine/6992411951351",
+          "code": "Express",
+          "carrierIdentifier": null,
+          "custom": false,
+          "deliveryCategory": null,
+          "isRemoved": false,
+          "phone": null,
+          "shippingRateHandle": "shopify-Express-16.25",
+          "source": "shopify",
+          "currentDiscountedPriceSet": {
+            "shopMoney": {
+              "amount": "16.25",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "1500.0",
+              "currencyCode": "INR"
+            }
+          },
+          "discountedPriceSet": {
+            "shopMoney": {
+              "amount": "16.25",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "1500.0",
+              "currencyCode": "INR"
+            }
+          },
+          "originalPriceSet": {
+            "shopMoney": {
+              "amount": "16.25",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "1500.0",
+              "currencyCode": "INR"
+            }
+          },
+          "discountAllocations": [],
+          "taxLines": [
+            {
+              "title": "California State Tax",
+              "rate": 0.06,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "0.98",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "90.44",
+                  "currencyCode": "INR"
+                }
+              }
+            },
+            {
+              "title": "Los Angeles County District Tax Sp",
+              "rate": 0.03,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "0.49",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "45.22",
+                  "currencyCode": "INR"
+                }
+              }
+            },
+            {
+              "title": "Orange Co Local Tax Sl",
+              "rate": 0.01,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "0.16",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "14.77",
+                  "currencyCode": "INR"
+                }
+              }
+            },
+            {
+              "title": "Orange County Tax",
+              "rate": 0.0025,
+              "priceSet": {
+                "shopMoney": {
+                  "amount": "0.04",
+                  "currencyCode": "USD"
+                },
+                "presentmentMoney": {
+                  "amount": "3.69",
+                  "currencyCode": "INR"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 ]
@@ -1262,44 +1726,124 @@ Click on **Continue**, then **Run** the node.
 
 ##### Result
 
-The result has the same structure as the [New Orders Created](#new-orders-created) trigger, with `displayFulfillmentStatus`, `legacyResourceId`, and `paymentTerms` included for each order.
+The result has the same structure as the [New Orders Created](#new-orders-created) trigger, with `displayFulfillmentStatus`, `legacyResourceId`, and `paymentTerms` included for each order. The sample below is shortened to the main order fields and price fields. See [New Orders Created](#new-orders-created) for the full result.
 
 ```json
 [
   {
-    "id": "gid://shopify/Order/7240844705964",
-    "name": "#1768",
-    "legacyResourceId": "7240844705964",
-    "createdAt": "2026-04-24T17:44:48Z",
-    "updatedAt": "2026-04-25T09:14:33Z",
+    "id": "gid://shopify/Order/8238230241527",
+    "name": "#1024",
+    "createdAt": "2026-12-02T10:54:05Z",
+    "updatedAt": "2026-12-02T10:54:07Z",
     "currencyCode": "USD",
     "displayFinancialStatus": "PAID",
-    "displayFulfillmentStatus": "FULFILLED",
-    "email": "john.doe@example.com",
+    "displayFulfillmentStatus": "UNFULFILLED",
+    "legacyResourceId": "8238230241527",
+    "email": "alex.morgan@yopmail.com",
     "fullyPaid": true,
-    "tags": [],
     "paymentTerms": null,
-    "customer": {
-      "id": "gid://shopify/Customer/9304242225324",
-      "firstName": "John",
-      "lastName": "Doe",
-      "displayName": "John Doe",
-      "email": "john.doe@example.com"
+    "currentSubtotalPriceSet": {
+      "shopMoney": {
+        "amount": "602.33",
+        "currencyCode": "USD"
+      },
+      "presentmentMoney": {
+        "amount": "55590.0",
+        "currencyCode": "INR"
+      }
+    },
+    "totalPriceSet": {
+      "shopMoney": {
+        "amount": "682.0",
+        "currencyCode": "USD"
+      },
+      "presentmentMoney": {
+        "amount": "62942.98",
+        "currencyCode": "INR"
+      }
+    },
+    "totalShippingPriceSet": {
+      "shopMoney": {
+        "amount": "16.25",
+        "currencyCode": "USD"
+      },
+      "presentmentMoney": {
+        "amount": "1500.0",
+        "currencyCode": "INR"
+      }
+    },
+    "totalDiscountsSet": {
+      "shopMoney": {
+        "amount": "106.29",
+        "currencyCode": "USD"
+      },
+      "presentmentMoney": {
+        "amount": "9810.0",
+        "currencyCode": "INR"
+      }
+    },
+    "discountApplications": {
+      "nodes": [
+        {
+          "allocationMethod": "ACROSS",
+          "index": 0,
+          "targetSelection": "ALL",
+          "targetType": "LINE_ITEM",
+          "value": {
+            "__typename": "PricingPercentageValue",
+            "percentage": 15
+          }
+        }
+      ]
+    },
+    "shippingAddress": {
+      "firstName": "Alex",
+      "lastName": "Morgan",
+      "address1": "ABC apartment",
+      "city": "Los Angeles",
+      "province": "California",
+      "provinceCode": "CA",
+      "zip": "90011",
+      "countryCodeV2": "US"
     },
     "lineItems": {
       "nodes": [
         {
-          "id": "gid://shopify/LineItem/17054211965100",
-          "sku": "RE021",
-          "quantity": 2,
-          "title": "Water Bottle",
-          "name": "Water Bottle",
+          "id": "gid://shopify/LineItem/20515056877815",
+          "sku": "JSUI82900",
+          "quantity": 6,
+          "title": "Coffee Mug",
+          "name": "Coffee Mug - 1 / Small",
           "originalUnitPriceSet": {
+            "shopMoney": {
+              "amount": "53.09",
+              "currencyCode": "USD"
+            },
             "presentmentMoney": {
-              "amount": "45.0"
+              "amount": "4900.0",
+              "currencyCode": "INR"
             }
           },
-          "taxLines": []
+          "discountedUnitPriceAfterAllDiscountsSet": {
+            "shopMoney": {
+              "amount": "45.13",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "4165.0",
+              "currencyCode": "INR"
+            }
+          },
+          "discountedTotalSet": {
+            "shopMoney": {
+              "amount": "318.54",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "29400.0",
+              "currencyCode": "INR"
+            }
+          }
         }
       ]
     }
@@ -2330,6 +2874,10 @@ Click on **Continue**, then **Run** the node.
   - [Get Locations by Company ID](#get-locations-by-company-id)
   - [Get Company Payment Terms](#get-company-payment-terms)
   - [Get Company by External ID](#get-company-by-external-id)
+  - [Update company](#update-company)
+  - [Update company contact](#update-company-contact)
+  - [Update company location](#update-company-location)
+  - [Update company location address](#update-company-location-address)
 - **Products**
   - [Create Product](#create-product)
   - [Update Product](#update-product)
@@ -3491,6 +4039,330 @@ Click on **Continue**, then click **Run** node.
         }
       ]
     }
+  }
+]
+```
+
+---
+
+#### Update company
+
+Update company action updates the name, note, or external ID of an existing B2B company in Shopify. It helps keep company records in sync with your other systems.
+
+##### Select Credentials and Action Events
+
+<img src="/img/credentials/shopify/C-UPDTCMPNY.jpg" alt="Shopify Update company action configuration" width="700"  />
+
+Click on **Continue** button
+
+---
+
+##### Configuration Fields
+
+| Field       | Description                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------------- |
+| Company ID  | Enter the unique identifier of the company to update. (e.g., "gid://shopify/Company/12502008055") |
+| Name        | Enter the new name of the company. (e.g., "AMT Pvt Ltd")                                          |
+| External ID | Enter a unique ID for the company from your own system. (e.g., "#7hdjh782")                       |
+| Note        | Add a note about the company. (e.g., "Company Note Updated")                                      |
+
+:::note
+Company ID is required. External ID must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value. Add a field only when you want to change its value.
+:::
+
+Click on **Continue**, then click **Run** node.
+
+---
+
+##### Example Configuration
+
+<img src="/img/credentials/shopify/AC-UPDTCMPNY.jpg" alt="Shopify Update company action example configuration" width="700"  />
+
+In this example, **Company ID** is set to the company to update, and the optional **Name**, **External ID**, and **Note** are filled in. Only these fields are updated on the company.
+
+---
+
+##### Result
+
+Returns the updated company. The sample below is shortened to the main company fields.
+
+```json
+[
+  {
+    "company": {
+      "id": "gid://shopify/Company/12502008055",
+      "name": "AMT Pvt Ltd",
+      "note": "Company Note Updated",
+      "externalId": "#7hdjh782",
+      "mainContact": {
+        "id": "gid://shopify/CompanyContact/10686726391",
+        "customer": {
+          "id": "gid://shopify/Customer/9874997838071",
+          "email": "97ae9c4anewcompanabc9933@yopmail.com",
+          "firstName": "AMC",
+          "lastName": "Pvt Ltd"
+        }
+      }
+    },
+    "userErrors": []
+  }
+]
+```
+
+---
+
+#### Update company contact
+
+Update company contact action updates the name, email, phone, title, or locale of an existing company contact in Shopify.
+
+##### Select Credentials and Action Events
+
+<img src="/img/credentials/shopify/C-UPDTCMPNYCNTCT.jpg" alt="Shopify Update company contact action configuration" width="700"  />
+
+Click on **Continue** button
+
+---
+
+##### Configuration Fields
+
+| Field              | Description                                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Company contact ID | Enter the unique identifier of the company contact to update. (e.g., "gid://shopify/CompanyContact/10686726391") |
+| First name         | Enter the first name of the contact. (e.g., "Alex")                                                              |
+| Last name          | Enter the last name of the contact. (e.g., "Morgan")                                                             |
+| Email              | Enter the email address of the contact. (e.g., "alex.morgan@yopmail.com")                                        |
+| Phone              | Enter the phone number of the contact. (e.g., "+15555550123")                                                    |
+| Title              | Enter the job title of the contact. (e.g., "Sales Manager")                                                      |
+| Locale             | Enter the preferred locale of the contact. (e.g., "en")                                                          |
+
+:::note
+Company contact ID is required. Email must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value. Add a field only when you want to change its value.
+:::
+
+Click on **Continue**, then click **Run** node.
+
+---
+
+##### Example Configuration
+
+<img src="/img/credentials/shopify/AC-UPDTCMPNYCNTCT.jpg" alt="Shopify Update company contact action example configuration" width="700"  />
+
+In this example, **Company contact ID** is set to the contact to update, and the optional **Phone**, **Title**, and **Locale** are filled in. Only these fields are updated on the contact. Use **Select to add field** to add other optional fields, such as First name, Last name, or Email.
+
+---
+
+##### Result
+
+```json
+[
+  {
+    "companyContact": {
+      "id": "gid://shopify/CompanyContact/10686726391",
+      "title": "Sales Manager",
+      "locale": "en",
+      "company": {
+        "id": "gid://shopify/Company/12502008055",
+        "name": "AMT Pvt Ltd"
+      },
+      "customer": {
+        "id": "gid://shopify/Customer/9874997838071",
+        "firstName": "AMC",
+        "lastName": "Pvt Ltd",
+        "email": "97ae9c4anewcompanabc9933@yopmail.com",
+        "defaultPhoneNumber": {
+          "phoneNumber": "+15555550123"
+        }
+      }
+    },
+    "userErrors": []
+  }
+]
+```
+
+---
+
+#### Update company location
+
+Update company location action updates the name, phone, locale, external ID, note, or buyer experience settings of an existing company location in Shopify. Buyer experience settings include payment terms, checkout to draft, editable shipping address, and deposit.
+
+##### Select Credentials and Action Events
+
+<img src="/img/credentials/shopify/C-UPDTCMPNYLCTON.jpg" alt="Shopify Update company location action configuration" width="700"  />
+
+Click on **Continue** button
+
+---
+
+##### Configuration Fields
+
+| Field                          | Description                                                                                                                                                                 |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Company location ID            | Enter the unique identifier of the company location to update. (e.g., "gid://shopify/CompanyLocation/12903940343")                                                          |
+| Name                           | Enter the new name of the location. (e.g., "Main Warehouse")                                                                                                                |
+| Phone                          | Enter the phone number of the location. (e.g., "+15555550142")                                                                                                              |
+| Locale                         | Enter the preferred language of the location. (e.g., "en")                                                                                                                  |
+| External ID                    | Enter a unique ID for the location from your own system. (e.g., "#6279092")                                                                                                 |
+| Note                           | Add a note about the location. (e.g., "Updated the note")                                                                                                                   |
+| Buyer experience configuration | Set the buyer experience settings for the location: **Checkout to draft**, **Editable shipping address**, **Payment terms template ID**, and **Deposit percentage** (1–99). Deposits are available only on the Shopify Plus plan. |
+
+:::note
+Company location ID is required. External ID must be unique. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value. Add a field only when you want to change its value.
+:::
+
+Click on **Continue**, then click **Run** node.
+
+---
+
+##### Example Configuration
+
+<img src="/img/credentials/shopify/AC-UPDTCMPNYLCTON.jpg" alt="Shopify Update company location action example configuration" width="700"  />
+
+In this example, **Company location ID** is set to the location to update, and the optional **Name**, **Phone**, **External ID**, and **Note** are filled in. Only these fields are updated on the location. Use **Select to add field** to add other optional fields, such as Locale or Buyer experience configuration.
+
+---
+
+##### Result
+
+```json
+[
+  {
+    "companyLocation": {
+      "id": "gid://shopify/CompanyLocation/12903940343",
+      "name": "Main Warehouse",
+      "note": "Updated the note",
+      "phone": "+15555550142",
+      "externalId": "#6279092",
+      "locale": "en",
+      "createdAt": "2026-06-17T08:03:23Z",
+      "updatedAt": "2026-12-03T12:28:08Z",
+      "billingAddress": {
+        "id": "gid://shopify/CompanyAddress/20093468919",
+        "city": "Jacksonville",
+        "companyName": "AMT Pvt Ltd",
+        "firstName": "Jordan",
+        "lastName": "Gupta",
+        "recipient": "Accounts Payable",
+        "zip": "32256",
+        "phone": "+15555550151",
+        "province": "Florida",
+        "countryCode": "US",
+        "country": "United States"
+      },
+      "shippingAddress": {
+        "id": "gid://shopify/CompanyAddress/20093436151",
+        "city": "Jacksonville",
+        "companyName": "AMT Pvt Ltd",
+        "firstName": "Jordan",
+        "lastName": "Lee",
+        "recipient": "Receiving Department",
+        "zip": "32202",
+        "phone": "+15555550152",
+        "province": "Florida",
+        "countryCode": "US",
+        "country": "United States"
+      },
+      "buyerExperienceConfiguration": {
+        "checkoutToDraft": false,
+        "editableShippingAddress": true,
+        "paymentTermsTemplate": {
+          "id": "gid://shopify/PaymentTermsTemplate/5",
+          "name": "Net 60"
+        }
+      },
+      "taxSettings": {
+        "taxExempt": false,
+        "taxExemptions": []
+      },
+      "company": {
+        "id": "gid://shopify/Company/12502008055",
+        "name": "AMT Pvt Ltd"
+      }
+    },
+    "userErrors": []
+  }
+]
+```
+
+---
+
+#### Update company location address
+
+Update company location address action updates the shipping or billing address of an existing company location in Shopify.
+
+##### Select Credentials and Action Events
+
+<img src="/img/credentials/shopify/C-UPDTCMPNYLCTONADDR.jpg" alt="Shopify Update company location address action configuration" width="700"  />
+
+Click on **Continue** button
+
+---
+
+##### Configuration Fields
+
+| Field               | Description                                                                                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Company location ID | Enter the unique identifier of the company location whose address you want to update. (e.g., "gid://shopify/CompanyLocation/12903940343")                         |
+| Address to update   | Select which address of the location to update, **Shipping address** or **Billing address**. (e.g., "Shipping address")                                           |
+| First name          | Enter the first name of the recipient. (e.g., "Aman")                                                                                                             |
+| Last name           | Enter the last name of the recipient. (e.g., "Gupta")                                                                                                             |
+| Recipient           | Enter the name of the recipient or department. (e.g., "Receiving Department")                                                                                     |
+| Address 1           | Enter the first line of the address. (e.g., "New address")                                                                                                        |
+| Address 2           | Enter the second line of the address. (e.g., "Updated address")                                                                                                   |
+| City                | Enter the city of the address. (e.g., "Jacksonville")                                                                                                             |
+| Province code       | Enter the province or state code of the address. (e.g., "FL")                                                                                                     |
+| ZIP/Postal code     | Enter the ZIP or postal code of the address. (e.g., "32202")                                                                                                      |
+| Country code        | Enter the two-letter country code of the address. Add only to change the country. The province code and ZIP/postal code must belong to that country. (e.g., "US") |
+| Phone               | Enter the phone number of the address. (e.g., "+12125550147")                                                                                                     |
+
+:::note
+Company location ID and Address to update are required. Configure only the fields you want to change. Any field you leave unconfigured keeps its current value. Add a field only when you want to change its value. Each run updates one address. To update both the shipping and billing addresses, run the action twice.
+:::
+
+Click on **Continue**, then click **Run** node.
+
+---
+
+##### Example Configuration
+
+<img src="/img/credentials/shopify/AC-UPDTCMPNYLCTONADDR.jpg" alt="Shopify Update company location address action example configuration" width="700"  />
+
+In this example, **Company location ID** is set to the location to update, **Address to update** is set to **Shipping address**, and the optional First name, Last name, Recipient, Address 1, Address 2, City, ZIP/Postal code, Country code, and Phone are filled in. Only these fields are updated on the shipping address.
+
+---
+
+##### Result
+
+```json
+[
+  {
+    "addresses": [
+      {
+        "id": "gid://shopify/CompanyAddress/20093436151",
+        "address1": "New address",
+        "address2": "Updated address",
+        "city": "Jacksonville",
+        "zip": "32202",
+        "companyName": "AMT Pvt Ltd",
+        "country": "United States",
+        "countryCode": "US",
+        "phone": "+12125550147",
+        "province": "Florida",
+        "zoneCode": "FL",
+        "firstName": "Aman",
+        "lastName": "Gupta",
+        "recipient": "Receiving Department",
+        "formattedAddress": [
+          "AMT Pvt Ltd",
+          "New address",
+          "Updated address",
+          "Jacksonville FL 32202",
+          "United States"
+        ],
+        "createdAt": "2026-06-17T08:03:23Z",
+        "updatedAt": "2026-12-04T05:49:00Z"
+      }
+    ],
+    "userErrors": []
   }
 ]
 ```
@@ -4978,9 +5850,9 @@ Click on **Continue** button
 
 ##### Configuration Fields
 
-| Field    | Description                                                          |
-| -------- | -------------------------------------------------------------------- |
-| Order ID | Enter the Shopify order ID. (e.g., "gid://shopify/Order/1234567890") |
+| Field    | Description                                                             |
+| -------- | ----------------------------------------------------------------------- |
+| Order ID | Enter the Shopify order ID. (e.g., "gid://shopify/Order/8238230241527") |
 
 :::note
 `Order ID` is required.
@@ -4994,127 +5866,60 @@ Click on **Continue** button
 
 ##### Result
 
+Returns the full order, with the same structure as the [Orders Updated](#orders-updated) trigger. The sample below is shortened to the main order fields and price fields. See [New Orders Created](#new-orders-created) for the full result.
+
 ```json
 [
   {
-    "id": "gid://shopify/Order/7240844705964",
-    "name": "#1768",
-    "createdAt": "2026-04-24T17:44:48Z",
-    "updatedAt": "2026-04-24T17:44:49Z",
+    "id": "gid://shopify/Order/8238230241527",
+    "name": "#1024",
+    "createdAt": "2026-12-02T10:54:05Z",
+    "updatedAt": "2026-12-02T10:54:07Z",
     "currencyCode": "USD",
     "displayFinancialStatus": "PAID",
-    "email": "alex.chris@yopmail.com",
+    "displayFulfillmentStatus": "UNFULFILLED",
+    "legacyResourceId": "8238230241527",
+    "email": "alex.morgan@yopmail.com",
     "fullyPaid": true,
-    "billingAddress": {
-      "id": "gid://shopify/MailingAddress/14865507877036?model_name=Address",
-      "firstName": "Merie",
-      "lastName": "Christ",
-      "company": null,
-      "address1": "Necklace Road",
-      "address2": "near cafe street",
-      "city": "Hyderabad",
-      "country": "India",
-      "countryCodeV2": "IN",
-      "zip": "500038",
-      "province": "Telangana",
-      "provinceCode": "TS"
-    },
-    "shippingAddress": {
-      "id": "gid://shopify/MailingAddress/14865507844268?model_name=Address",
-      "firstName": "Merie",
-      "lastName": "Christ",
-      "company": null,
-      "address1": "Necklace Road",
-      "address2": "near cafe street",
-      "city": "Hyderabad",
-      "country": "India",
-      "countryCodeV2": "IN",
-      "zip": "500038",
-      "province": "Telangana",
-      "provinceCode": "TS"
-    },
-    "tags": [],
-    "metafields": {
-      "nodes": []
-    },
-    "customer": {
-      "id": "gid://shopify/Customer/9304339513516",
-      "firstName": "Chris",
-      "lastName": "Alex",
-      "displayName": "Chris Alex",
-      "phone": "+919878094534",
-      "email": "alex.chris@yopmail.com",
-      "addresses": [
-        {
-          "id": "gid://shopify/MailingAddress/10384469360812?model_name=CustomerAddress",
-          "address1": "Necklace Road",
-          "address2": "near cafe street",
-          "city": "Hyderabad",
-          "country": "India",
-          "countryCodeV2": "IN",
-          "firstName": "Merie",
-          "lastName": "Christ",
-          "name": "Merie Christ",
-          "phone": "76546787656",
-          "province": null,
-          "provinceCode": null,
-          "zip": null
-        },
-        {
-          "id": "gid://shopify/MailingAddress/10386802573484?model_name=CustomerAddress",
-          "address1": "Necklace Road",
-          "address2": "near cafe street",
-          "city": "Hyderabad",
-          "country": "India",
-          "countryCodeV2": "IN",
-          "firstName": "Merie",
-          "lastName": "Christ",
-          "name": "Merie Christ",
-          "phone": "76546787656",
-          "province": "Telangana",
-          "provinceCode": "TS",
-          "zip": "500038"
-        }
-      ],
-      "defaultAddress": {
-        "id": "gid://shopify/MailingAddress/10384469360812?model_name=CustomerAddress",
-        "address1": "Necklace Road",
-        "address2": "near cafe street",
-        "city": "Hyderabad",
-        "country": "India",
-        "countryCodeV2": "IN",
-        "firstName": "Merie",
-        "lastName": "Christ",
-        "name": "Merie Christ",
-        "phone": "76546787656",
-        "province": null,
-        "provinceCode": null,
-        "zip": null
-      }
-    },
+    "paymentTerms": null,
     "currentSubtotalPriceSet": {
+      "shopMoney": {
+        "amount": "602.33",
+        "currencyCode": "USD"
+      },
       "presentmentMoney": {
-        "amount": "950.0"
+        "amount": "55590.0",
+        "currencyCode": "INR"
       }
     },
-    "transactions": [
-      {
-        "id": "gid://shopify/OrderTransaction/8862900551852",
-        "gateway": "manual",
-        "accountNumber": "",
-        "amountSet": {
-          "presentmentMoney": {
-            "amount": "1045.0"
-          }
-        },
-        "paymentIcon": {
-          "altText": "other"
-        }
-      }
-    ],
-    "totalDiscountsSet": {
+    "totalPriceSet": {
+      "shopMoney": {
+        "amount": "682.0",
+        "currencyCode": "USD"
+      },
       "presentmentMoney": {
-        "amount": "50.0"
+        "amount": "62942.98",
+        "currencyCode": "INR"
+      }
+    },
+    "totalShippingPriceSet": {
+      "shopMoney": {
+        "amount": "16.25",
+        "currencyCode": "USD"
+      },
+      "presentmentMoney": {
+        "amount": "1500.0",
+        "currencyCode": "INR"
+      }
+    },
+    "totalDiscountsSet": {
+      "shopMoney": {
+        "amount": "106.29",
+        "currencyCode": "USD"
+      },
+      "presentmentMoney": {
+        "amount": "9810.0",
+        "currencyCode": "INR"
       }
     },
     "discountApplications": {
@@ -5125,67 +5930,62 @@ Click on **Continue** button
           "targetSelection": "ALL",
           "targetType": "LINE_ITEM",
           "value": {
-            "__typename": "MoneyV2",
-            "amount": "50.0",
-            "currencyCode": "USD"
+            "__typename": "PricingPercentageValue",
+            "percentage": 15
           }
         }
       ]
+    },
+    "shippingAddress": {
+      "firstName": "Alex",
+      "lastName": "Morgan",
+      "address1": "ABC apartment",
+      "city": "Los Angeles",
+      "province": "California",
+      "provinceCode": "CA",
+      "zip": "90011",
+      "countryCodeV2": "US"
     },
     "lineItems": {
       "nodes": [
         {
-          "id": "gid://shopify/LineItem/17065684533420",
-          "sku": "ONEPLUS-R",
-          "quantity": 10,
-          "title": "OnePlus 13RRR",
-          "name": "OnePlus 13RRR",
+          "id": "gid://shopify/LineItem/20515056877815",
+          "sku": "JSUI82900",
+          "quantity": 6,
+          "title": "Coffee Mug",
+          "name": "Coffee Mug - 1 / Small",
           "originalUnitPriceSet": {
+            "shopMoney": {
+              "amount": "53.09",
+              "currencyCode": "USD"
+            },
             "presentmentMoney": {
-              "amount": "100.0"
+              "amount": "4900.0",
+              "currencyCode": "INR"
             }
           },
-          "taxLines": [
-            {
-              "title": "IGST2",
-              "rate": 0.1,
-              "priceSet": {
-                "presentmentMoney": {
-                  "amount": "95.0"
-                }
-              }
+          "discountedUnitPriceAfterAllDiscountsSet": {
+            "shopMoney": {
+              "amount": "45.13",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "4165.0",
+              "currencyCode": "INR"
             }
-          ]
-        }
-      ]
-    },
-    "fulfillmentOrders": {
-      "nodes": [
-        {
-          "id": "gid://shopify/FulfillmentOrder/8230582943916",
-          "lineItems": {
-            "nodes": [
-              {
-                "id": "gid://shopify/FulfillmentOrderLineItem/17189762039980"
-              }
-            ]
+          },
+          "discountedTotalSet": {
+            "shopMoney": {
+              "amount": "318.54",
+              "currencyCode": "USD"
+            },
+            "presentmentMoney": {
+              "amount": "29400.0",
+              "currencyCode": "INR"
+            }
           }
         }
       ]
-    },
-    "taxLines": [
-      {
-        "title": "IGST2",
-        "rate": 0.1
-      }
-    ],
-    "currentTotalTaxSet": {
-      "presentmentMoney": {
-        "amount": "95.0"
-      }
-    },
-    "shippingLines": {
-      "nodes": []
     }
   }
 ]
@@ -7237,26 +8037,27 @@ This action requires the `read_users` scope on your Shopify credential, because 
 
 ##### Configuration Fields
 
-| Field | Description |
-|------|-------------|
-| Order ID | The order to return items from. (e.g., "gid://shopify/Order/7240844705964") |
-| Return line items → Fulfillment line item ID | Fulfilled item being returned. Use **Get Returnable Items of an Order** to find it. (e.g., "gid://shopify/FulfillmentLineItem/11523498262700") |
-| Return line items → Quantity | Units to return. Cannot exceed the returnable quantity. (e.g., 1) |
-| Return line items → Return reason | **Defective**, **Not as described**, **Wrong item**, **Unwanted**, **Size too small**, **Size too large**, **Color**, **Style**, **Other**, or **Unknown**. Defaults to **Unknown**. |
-| Return line items → Return reason note | Optional free-text detail. (e.g., "Cap is cracked") |
-| Exchange line items (optional) → Variant ID | Replacement variant to send. (e.g., "gid://shopify/ProductVariant/46203847561324") |
-| Exchange line items → Quantity | Units of the replacement. (e.g., 1) |
-| Exchange line items → Applied discount → Description | Optional description of the discount. (e.g., "Exchange goodwill discount") |
-| Exchange line items → Applied discount → Discount value → Fixed amount → Amount | Fixed discount amount. Required together with **Currency code**. (e.g., "10.00") |
-| Exchange line items → Applied discount → Discount value → Fixed amount → Currency code | ISO 4217 currency code for the fixed amount. Required together with **Amount**. (e.g., "USD") |
-| Exchange line items → Applied discount → Discount value → Percentage | Percentage discount. (e.g., 10) |
+| Field                                                                                  | Description                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Order ID                                                                               | The order to return items from. (e.g., "gid://shopify/Order/7240844705964")                                                                                                          |
+| Return line items → Fulfillment line item ID                                           | Fulfilled item being returned. Use **Get Returnable Items of an Order** to find it. (e.g., "gid://shopify/FulfillmentLineItem/11523498262700")                                       |
+| Return line items → Quantity                                                           | Units to return. Cannot exceed the returnable quantity. (e.g., 1)                                                                                                                    |
+| Return line items → Return reason                                                      | **Defective**, **Not as described**, **Wrong item**, **Unwanted**, **Size too small**, **Size too large**, **Color**, **Style**, **Other**, or **Unknown**. Defaults to **Unknown**. |
+| Return line items → Return reason note                                                 | Optional free-text detail. (e.g., "Cap is cracked")                                                                                                                                  |
+| Exchange line items (optional) → Variant ID                                            | Replacement variant to send. (e.g., "gid://shopify/ProductVariant/46203847561324")                                                                                                   |
+| Exchange line items → Quantity                                                         | Units of the replacement. (e.g., 1)                                                                                                                                                  |
+| Exchange line items → Applied discount → Description                                   | Optional description of the discount. (e.g., "Exchange goodwill discount")                                                                                                           |
+| Exchange line items → Applied discount → Discount value → Fixed amount → Amount        | Fixed discount amount. Required together with **Currency code**. (e.g., "10.00")                                                                                                     |
+| Exchange line items → Applied discount → Discount value → Fixed amount → Currency code | ISO 4217 currency code for the fixed amount. Required together with **Amount**. (e.g., "USD")                                                                                        |
+| Exchange line items → Applied discount → Discount value → Percentage                   | Percentage discount. (e.g., 10)                                                                                                                                                      |
 
 :::note
+
 - **Order ID** and **Return line items** are required.
 - Each return line needs **Fulfillment line item ID**, **Quantity** and **Return reason** (defaults to **Unknown**).
 - Each exchange line needs **Variant ID** and **Quantity**.
 - For **Discount value**, use either **Fixed amount** (Amount + Currency code) or **Percentage**, not both.
-:::
+  :::
 
 Click on **Continue**, then click **Run** node.
 
@@ -7328,30 +8129,31 @@ Per Shopify, staff member data needs the `read_users` scope and a Shopify Plus o
 
 ##### Configuration Fields
 
-| Field | Description |
-|------|-------------|
-| Order ID | The order to return items from. (e.g., "gid://shopify/Order/7240844705964") |
-| Return line items → Fulfillment line item ID | Fulfilled item being returned. Use **Get Returnable Items of an Order** to find it. (e.g., "gid://shopify/FulfillmentLineItem/11523498262700") |
-| Return line items → Quantity | Units to return. Cannot exceed the returnable quantity. (e.g., 1) |
-| Return line items → Return reason | **Defective**, **Not as described**, **Wrong item**, **Unwanted**, **Size too small**, **Size too large**, **Color**, **Style**, **Other**, or **Unknown**. Defaults to **Unknown**. |
-| Return line items → Return reason note | Optional free-text detail. (e.g., "Cap is cracked") |
-| Exchange line items (optional) → Variant ID | Replacement variant to send. (e.g., "gid://shopify/ProductVariant/46203847561324") |
-| Exchange line items → Quantity | Units of the replacement. (e.g., 1) |
-| Exchange line items → Applied discount → Description | Optional description of the discount. (e.g., "Exchange goodwill discount") |
-| Exchange line items → Applied discount → Discount value → Fixed amount → Amount | Fixed discount amount. Required together with **Currency code**. (e.g., "10.00") |
-| Exchange line items → Applied discount → Discount value → Fixed amount → Currency code | ISO 4217 currency code for the fixed amount. Required together with **Amount**. (e.g., "USD") |
-| Exchange line items → Applied discount → Discount value → Percentage | Percentage discount. (e.g., 10) |
+| Field                                                                                  | Description                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Order ID                                                                               | The order to return items from. (e.g., "gid://shopify/Order/7240844705964")                                                                                                          |
+| Return line items → Fulfillment line item ID                                           | Fulfilled item being returned. Use **Get Returnable Items of an Order** to find it. (e.g., "gid://shopify/FulfillmentLineItem/11523498262700")                                       |
+| Return line items → Quantity                                                           | Units to return. Cannot exceed the returnable quantity. (e.g., 1)                                                                                                                    |
+| Return line items → Return reason                                                      | **Defective**, **Not as described**, **Wrong item**, **Unwanted**, **Size too small**, **Size too large**, **Color**, **Style**, **Other**, or **Unknown**. Defaults to **Unknown**. |
+| Return line items → Return reason note                                                 | Optional free-text detail. (e.g., "Cap is cracked")                                                                                                                                  |
+| Exchange line items (optional) → Variant ID                                            | Replacement variant to send. (e.g., "gid://shopify/ProductVariant/46203847561324")                                                                                                   |
+| Exchange line items → Quantity                                                         | Units of the replacement. (e.g., 1)                                                                                                                                                  |
+| Exchange line items → Applied discount → Description                                   | Optional description of the discount. (e.g., "Exchange goodwill discount")                                                                                                           |
+| Exchange line items → Applied discount → Discount value → Fixed amount → Amount        | Fixed discount amount. Required together with **Currency code**. (e.g., "10.00")                                                                                                     |
+| Exchange line items → Applied discount → Discount value → Fixed amount → Currency code | ISO 4217 currency code for the fixed amount. Required together with **Amount**. (e.g., "USD")                                                                                        |
+| Exchange line items → Applied discount → Discount value → Percentage                   | Percentage discount. (e.g., 10)                                                                                                                                                      |
 
 :::note
+
 - **Order ID** and **Return line items** are required.
 - Each return line needs **Fulfillment line item ID**, **Quantity** and **Return reason** (defaults to **Unknown**).
 - Each exchange line needs **Variant ID** and **Quantity**.
 - For **Discount value**, use either **Fixed amount** (Amount + Currency code) or **Percentage**, not both.
-:::
+  :::
 
 Click on **Continue**, then click **Run** node.
 
-------------
+---
 
 ##### Result
 
@@ -7435,7 +8237,8 @@ Click on **Continue**, then click **Run** node.
   }
 ]
 ```
------------------
+
+---
 
 #### Process Return
 
