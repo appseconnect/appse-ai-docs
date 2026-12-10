@@ -154,18 +154,82 @@ With **Load balance across servers (Message Server)** selected, fill in the fiel
 
 Every application has a pre-defined set of actions that let you perform application-specific activities within the platform. Here is the current SAP ECC action set available in the platform.
 
-| Action                            | Description                                                                                                                                                                                                          |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Create Sales Order**            | Creates a sales order in SAP using `BAPI_SALESORDER_CREATEFROMDAT2` and commits it automatically.                                                                                                                    |
-| **Simulate Sales Order**          | Simulates a sales order using `BAPI_SALESORDER_SIMULATE` (read-only) — returns pricing, schedule lines, and availability without creating a document.                                                                |
-| **Get Sales Order Detailed List** | Reads detailed data for one or more sales orders using `BAPISDORDER_GETDETAILEDLIST`.                                                                                                                                |
-| **Get Customer List**             | Lists customers using `BAPI_CUSTOMER_GETLIST`. Optionally filter by a customer-number range (select-options).                                                                                                        |
-| **Get Customer Detail**           | Reads customer master data for a single customer using `BAPI_CUSTOMER_GETDETAIL2`.                                                                                                                                   |
-| **Check Material Availability**   | Checks ATP material availability using `BAPI_MATERIAL_AVAILABILITY`. Plant, Material, and Unit are mandatory.                                                                                                        |
-| **Advance Action (Custom BAPI)**  | Calls any RFC-enabled function module — including custom `Z*` BAPIs. Pick the object; its parameters load dynamically from the SAP interface metadata. Map your values and choose whether to commit (write) or read. |
+| Action                                           | Description                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Create Sales Order**                           | Creates a sales order in SAP using `BAPI_SALESORDER_CREATEFROMDAT2` and commits it automatically.                                                                                                                                                                                                                                                                             |
+| **Simulate Sales Order**                         | Simulates a sales order using `BAPI_SALESORDER_SIMULATE` (read-only) — returns pricing, schedule lines, and availability without creating a document.                                                                                                                                                                                                                         |
+| **Create Sales Order (IDoc — ORDERS05)**         | Posts an inbound `ORDERS05` IDoc using `IDOC_INBOUND_ASYNCHRONOUS` and returns the IDoc number. SAP then processes it into a sales order based on the partner profile (WE20). Success means the IDoc was created (status 64), not that the sales order was posted: check it with **Get IDoc Status by Source Reference**. Posting the same order again creates a second IDoc. |
+| **Get Sales Order Details**                      | Reads detailed data for one or more sales orders using `BAPISDORDER_GETDETAILEDLIST`.                                                                                                                                                                                                                                                                                         |
+| **Get Customer List**                            | Lists customers using `BAPI_CUSTOMER_GETLIST`. Optionally filter by a customer-number range (select-options).                                                                                                                                                                                                                                                                 |
+| **Get Customer Detail**                          | Reads customer master data for a single customer using `BAPI_CUSTOMER_GETDETAIL2`.                                                                                                                                                                                                                                                                                            |
+| **Get Material List**                            | Lists materials using `BAPI_MATERIAL_GETLIST`. Optionally filter by a material-number range or a plant range (select-options). Returns material numbers and short texts.                                                                                                                                                                                                      |
+| **Get Material Detail**                          | Reads material master data for a single material using `BAPI_MATERIAL_GET_DETAIL`. Add a plant or valuation area to include plant and valuation data.                                                                                                                                                                                                                         |
+| **Check Material Availability**                  | Checks ATP material availability using `BAPI_MATERIAL_AVAILABILITY`. Plant, Material, and Unit are mandatory.                                                                                                                                                                                                                                                                 |
+| **Get IDoc Status by Source Reference**          | Finds an inbound IDoc by the source order number it was posted with, and returns its IDoc number and status: 53 = posted, 64 = waiting to be processed, 51 = application error.                                                                                                                                                                                               |
+| **List Custom Objects (BAPI/RFC)**               | Searches RFC-enabled function modules by name pattern using `RFC_FUNCTION_SEARCH`.                                                                                                                                                                                                                                                                                            |
+| **Get Custom Object Schema (BAPI/RFC Metadata)** | Returns the parameter schema of an RFC-enabled function module or BAPI from its SAP interface metadata, without running it.                                                                                                                                                                                                                                                   |
+
+### Advanced actions
+
+Advanced actions for calling any BAPI in SAP ECC.
+
+| Action   | Description                                                                                                                      |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **BAPI** | Calls any RFC-enabled BAPI in SAP ECC — a custom one (for example, a `Z*` function module) or a standard one. See [BAPI](#bapi). |
+
+### BAPI {#bapi}
+
+The **BAPI** action is used to call custom or standard BAPIs in SAP ECC that are not covered by the dedicated actions above. The custom BAPIs already present in your SAP system are loaded dynamically, and you can also type the name of any standard BAPI. Once you select or enter one, all of its parameters are fetched live from the SAP interface metadata so you can configure them and run the action — no predefined schema required.
+
+Use it, for example, to post sales orders, fetch credit details, or read account data through BAPIs your SAP team has built.
+
+#### Select the credential and action event
+
+In the node, select your SAP ECC account and choose **BAPI** as the **Action event**. Click **Continue**.
+
+<img src="/img/credentials/sap-ecc-rfc/bapi/bapi-select-action.png" alt="SAP ECC select BAPI action event" width="700"/>
+
+#### Select the BAPI
+
+On the **Configure** tab, open the **BAPI** dropdown. The list shows all custom BAPIs available in your SAP ECC system. Pick a custom BAPI from the list, or type any BAPI name, including a standard one, and press Enter to load its fields.
+
+<img src="/img/credentials/sap-ecc-rfc/bapi/bapi-configure.png" alt="SAP ECC BAPI configure tab" width="700"/>
+
+<img src="/img/credentials/sap-ecc-rfc/bapi/bapi-list.png" alt="SAP ECC custom BAPI list" width="700"/>
+
+As soon as you select a BAPI, its parameters are loaded dynamically for you to configure.
+
+##### Configuration Fields
+
+| Field            | Description                                                                                                                                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| BAPI             | Select a custom BAPI from the list loaded from SAP ECC, or type any BAPI name (including a standard one) and press Enter. (e.g., "ZAPPSECONNECT_SALESORDER_DATE")                                                                    |
+| Commit operation | Choose **Yes - commit** for BAPIs that create or change data. appse ai then runs `BAPI_TRANSACTION_COMMIT`, and the change is saved in SAP. Choose **No - don't commit** for read-only BAPIs, or for BAPIs that commit on their own. |
+
+:::caution
+If you choose **No - don't commit** for a BAPI that changes data and doesn't commit on its own, the change isn't saved.
+:::
+
+:::tip
+Hover over any field and click the toggle icon to switch from fixed text (`T`) to an expression (`ƒ`). Use expressions to map values from previous nodes into the BAPI parameters.
+:::
+
+##### Example Configuration
+
+This example calls the custom `ZAPPSECONNECT_SALESORDER_DATE` BAPI. This BAPI is from a test system. Your BAPIs and their parameters will differ.
+
+- **BAPI** is set to `ZAPPSECONNECT_SALESORDER_DATE`. Once it is selected, the BAPI's parameters are loaded.
+- **Commit operation** is set to **Yes - commit**, since the BAPI writes data to SAP.
+- **MATNR** is a required import parameter. Enter the material number.
+- **ORDER_HEADER_IN** is a required structure. **PLANT** and **QUANTITY** are its required fields. Use **Select to add field** under **Optionals** to add any other header field.
+- **ORDER_ITEMS_IN** is a required table. Click **Add Item** for each line item you want to send.
+
+Click **Continue**, then **Run** the node to call the BAPI.
+
+<img src="/img/credentials/sap-ecc-rfc/bapi/bapi-config.png" alt="SAP ECC BAPI example configuration" width="700"/>
 
 :::note
-The **Advance Action** lets you run any custom or standard BAPI that isn't covered by a dedicated action above. Select the BAPI, and its fields are fetched live from SAP so you can map source data directly to the RFC structure — no predefined schema required.
+Only RFC-enabled function modules appear in the BAPI list. If a custom BAPI is missing, ask your SAP/Basis team to confirm it is marked **Remote-Enabled** in transaction **SE37** and that the RFC user has authorization (`S_RFC`) to call it.
 :::
 
 ---
