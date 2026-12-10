@@ -27,11 +27,35 @@ After selecting a node, you need to configure it with the appropriate credential
 ---
 
 ## 3. Configure the Node
+The **Configure** step has two tabs: **Parameters** and **Settings**.
+
+### 3a. Parameters
 Configure the selected action by setting necessary parameters and options.
 - Provide filters or limits for the data you need (e.g., limit the number of records, specify date/time filters).
 - You can also select specific fields that you want to fetch (e.g., ItemCode, ItemName, etc.).
 
 <img src="\img\platform\key-concepts\workflow\node-setup-and-configuration\configure-screen.jpeg" alt="appse ai configure screen" width="700"/>
+
+### 3b. Settings
+The **Settings** tab controls how the node behaves when it runs. These settings apply only to this node.
+
+<img src="\img\platform\key-concepts\workflow\node-setup-and-configuration\settings-on-error-options.png" alt="appse ai On error dropdown options" width="700"/>
+
+#### On error
+**On error** decides what happens when the node fails. Choose one of two options:
+
+| Option | What happens | What the next node receives |
+|---|---|---|
+| **Stop workflow** (default) | If every record fails, the run stops at this node. No later node in this connected branch runs. | Nothing. The branch ends here. |
+| **Continue (using error output)** | The run always continues to the next node, even if every record fails. | All records: successful records with their normal output, and failed records with their error message. |
+
+:::info Partial failures with Stop workflow
+**Stop workflow** stops the branch only when all records fail. If even one record succeeds, the run carries on to the next node.
+:::
+
+**When to use each option:**
+- **Stop workflow**: when later steps depend on this node's output and should not run if it fails completely. For example, don't create invoices if no orders were fetched.
+- **Continue (using error output)**: when you want to handle failures inside the workflow. For example, add a [Filter](/platform/key-concepts/nodes/built-in/filter) or [Decision](/platform/key-concepts/nodes/built-in/decision) node after this node to send failed records to a notification or retry path, and successful records on to the next step.
 
 ---
 
