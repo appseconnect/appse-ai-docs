@@ -10,7 +10,7 @@ import EnableImagePreview from '@site/src/components/EnableImagePreview';
 
 <EnableImagePreview />
 
-Sage 300 is an enterprise resource planning (ERP) solution for mid-market businesses, covering accounts receivable, inventory control, and order entry. With appse ai, you can connect to your Sage 300 system, react to new and changed customers, items, stock, orders, and invoices, and create customers, ship-to addresses, and sales orders — without writing OData, REST, or SQL.
+Sage 300 is an enterprise resource planning (ERP) solution for mid-market businesses, covering accounts receivable, inventory control, and order entry. With appse ai, you can connect to your Sage 300 system, react to new and changed customers, items, stock, orders, and invoices, create or update customers and ship-to addresses, and create sales orders — without writing OData, REST, or SQL.
 
 The integration uses two connections to your Sage 300 system:
 
@@ -48,12 +48,12 @@ You'll need to provide:
 | Server URL       | Address of the server where the Sage 300 Web API runs                       |
 | Tenant ID        | Sage tenant token. Default is `-`                                           |
 | Company ID       | The Sage 300 company ID                                                     |
-| User Name        | Your Sage 300 user ID                                                       |
+| User name        | Your Sage 300 user ID                                                       |
 | Password         | The password for that Sage 300 user                                         |
-| Database Server  | The SQL Server that stores your Sage 300 company data                       |
-| Company Database | The name of the database that stores this company's data                    |
-| Database User Name | A read-only SQL Server login (not your Sage 300 user)                     |
-| Database Password | The password for that database login                                       |
+| Database server  | The SQL Server that stores your Sage 300 company data                       |
+| Database name    | The name of the database that stores this company's data                    |
+| Database user name | A read-only SQL Server login (not your Sage 300 user)                     |
+| Database password | The password for that database login                                       |
 
 The API version is not asked. Sage 300 exposes only `v1.0`, and appse ai sets it for you.
 
@@ -71,7 +71,7 @@ The API version is not asked. Sage 300 exposes only `v1.0`, and appse ai sets it
 ##### 2. Select an On-Prem Connector
 
 - Go to the **Credentials** page, click **Add Credentials**, and choose **Sage 300**.
-- Select **Sage 300 Connection (On-Premises Agent)**.
+- Select **Sage 300 connection (on-premises agent)**.
 - Pick an active agent from the **On-Prem Connector** dropdown. The agent must be online before you can save.
   <img src="/img/credentials/sage-300/sage-300-cred-select-connector.jpg" alt="appse ai Sage 300 Credential - Select On-Prem Connector" width="700" />
 
@@ -126,7 +126,7 @@ A wrong Company ID that still exists **will not fail validation**. appse ai will
 
 ##### 6. Enter Your Sage 300 Credentials
 
-- Provide the **User Name** and **Password** you use to sign in to Sage 300. The Web API uses the same user ID and password.
+- Provide the **User name** and **Password** you use to sign in to Sage 300. The Web API uses the same user ID and password.
 - The user needs access to the modules you plan to use (AR, IC, OE).
 - The password is stored encrypted.
 
@@ -134,15 +134,15 @@ A wrong Company ID that still exists **will not fail validation**. appse ai will
 
 ---
 
-##### 7. Find Your Database Server and Company Database
+##### 7. Find Your Database Server and Database Name
 
 - On the Sage server, open **Sage 300 Database Setup**.
 - Select your company and click **Edit**.
-- Copy the **Server Name** into **Database Server**.
-- Copy the **Database Name** into **Company Database**. It is often the same as the Company ID, but not always.
+- Copy the **Server Name** into **Database server**.
+- Copy the **Database Name** into **Database name**. It is often the same as the Company ID, but not always.
   <img src="/img/credentials/sage-300/sage-300-cred-database-setup.jpg" alt="appse ai Sage 300 Database Setup - Server Name and Database Name" width="700" />
 
-> **Example**: Database Server `ITSL-SAGE`, Company Database `SAGE`
+> **Example**: Database server `ITSL-SAGE`, Database name `SAGE`
 
 - If the server has an instance name, write it as `ITSL-SAGE\SQLEXPRESS`.
 - If your database administrator says the server uses a port other than `1433`, add it after a comma, for example `ITSL-SAGE,1435`.
@@ -152,7 +152,7 @@ A wrong Company ID that still exists **will not fail validation**. appse ai will
 ##### 8. Enter Your Database Login
 
 - Ask your database administrator to create a SQL Server login for appse ai with the `db_datareader` role on the company database.
-- Enter it as **Database User Name** and **Database Password**. For example, `appse_reader`.
+- Enter it as **Database user name** and **Database password**. For example, `appse_reader`.
 - The password is stored encrypted.
 
 :::note
@@ -178,11 +178,11 @@ Database access is read-only. The login is a SQL Server login, not a Windows sig
 | **401** — authentication error | Wrong user name or password, or the user has no Web API access. |
 | **404** | Wrong Company ID or Tenant ID — the path resolves to nothing. |
 | **Connection error** | Server URL is wrong or not reachable **from the agent machine**. |
-| **The database rejected the Database User Name or Database Password** | Wrong database login. |
-| **The Database User Name cannot read the company data** | The login has no read access. Ask your database administrator for the `db_datareader` role. |
-| **Company Database '…' was not found, or the Database User Name has no access to it** | Wrong database name, or the login cannot open it. |
-| **Company Database '…' is not a Sage 300 company database** | The database has no Sage 300 company tables. Check the name in Sage 300 Database Setup. |
-| **Database Server '…' was not reached** | Wrong server name, or the agent machine cannot reach the database server. |
+| **The database rejected the database user name or database password** | Wrong database login. |
+| **The database user name cannot read the company data** | The login has no read access. Ask your database administrator for the `db_datareader` role. |
+| **Database name '…' was not found, or the database user name has no access to it** | Wrong database name, or the login cannot open it. |
+| **Database name '…' is not a Sage 300 company database** | The database has no Sage 300 company tables. Check the name in Sage 300 Database Setup. |
+| **Database server '…' was not reached** | Wrong server name, or the agent machine cannot reach the database server. |
 
 ---
 
@@ -222,7 +222,7 @@ Sage 300 stores no "created" time. It only stores the last date and time a recor
 | Field | Description |
 |-------|-------------|
 | Fetch … since | The date to start from on the first poll. (e.g., `2026-12-01`) Leave blank to start from today. Use an earlier date to load history. |
-| Page Size | The number of records to fetch per poll, from `1` to `100`. (default: `10`) |
+| Page size | The number of records to fetch per poll, from `1` to `100`. (default: `10`) |
 
 **What the first poll does with "Fetch … since"**
 
@@ -236,20 +236,20 @@ Sage 300 stores no "created" time. It only stores the last date and time a recor
 :::
 
 :::tip
-Keep **Page Size** small for invoices and orders. Each record comes with its full lines, so a page can be large. A page also costs one Web API call for every 10 records.
+Keep **Page size** small for invoices and orders. Each record comes with its full lines, so a page can be large. A page also costs one Web API call for every 10 records.
 :::
 
 ---
 
-#### Customer Created or Updated
+#### Customer created or updated
 
-The **Customer Created or Updated** trigger fires when an A/R customer is created or changed in Sage 300. It is built for eCommerce and CRM customer sync.
+The **Customer created or updated** trigger fires when an A/R customer is created or changed in Sage 300. It is built for eCommerce and CRM customer sync.
 
 ##### Select Credentials and Action Events
 
 Once you've configured your Sage 300 credential, select it from the dropdown and click **Continue**.
 
-<img src="/img/credentials/sage-300/sage-300-trigger-customer-select-credential.jpg" alt="appse ai Sage 300 Customer Created or Updated - Select Credentials and Action Events" width="700" />
+<img src="/img/credentials/sage-300/sage-300-trigger-customer-select-credential.jpg" alt="appse ai Sage 300 Customer created or updated - Select Credentials and Action Events" width="700" />
 
 ---
 
@@ -258,7 +258,7 @@ Once you've configured your Sage 300 credential, select it from the dropdown and
 | Field | Description |
 |-------|-------------|
 | Fetch customers since | The date to start from on the first poll. (e.g., `2026-12-01`) Leave blank to start from today. |
-| Page Size | Customers to fetch per poll, from `1` to `100`. (default: `10`) |
+| Page size | Customers to fetch per poll, from `1` to `100`. (default: `10`) |
 
 Click on **Continue**, then **Run** node.
 
@@ -266,7 +266,7 @@ Click on **Continue**, then **Run** node.
 
 ##### Example Configuration
 
-<img src="/img/credentials/sage-300/sage-300-trigger-customer-config.jpg" alt="Sage 300 Customer Created or Updated - Example Configuration" width="700" />
+<img src="/img/credentials/sage-300/sage-300-trigger-customer-config.jpg" alt="Sage 300 Customer created or updated - Example Configuration" width="700" />
 
 ---
 
@@ -309,15 +309,15 @@ Each workflow item is one Sage 300 `ARCustomers` record. Common fields include:
 
 ---
 
-#### Web Item Created or Updated
+#### Web item created or updated
 
-The **Web Item Created or Updated** trigger fires when an inventory item **published to your web store** is created or changed in Sage 300. It is built for eCommerce catalogue sync.
+The **Web item created or updated** trigger fires when an inventory item **published to your web store** is created or changed in Sage 300. It is built for eCommerce catalogue sync.
 
 ##### Select Credentials and Action Events
 
 Once you've configured your Sage 300 credential, select it from the dropdown and click **Continue**.
 
-<img src="/img/credentials/sage-300/sage-300-trigger-web-item-select-credential.jpg" alt="appse ai Sage 300 Web Item Created or Updated - Select Credentials and Action Events" width="700" />
+<img src="/img/credentials/sage-300/sage-300-trigger-web-item-select-credential.jpg" alt="appse ai Sage 300 Web item created or updated - Select Credentials and Action Events" width="700" />
 
 ---
 
@@ -326,7 +326,7 @@ Once you've configured your Sage 300 credential, select it from the dropdown and
 | Field | Description |
 |-------|-------------|
 | Fetch items since | The date to start from on the first poll. (e.g., `2026-12-01`) Leave blank to start from today. |
-| Page Size | Items to fetch per poll, from `1` to `100`. (default: `10`) |
+| Page size | Items to fetch per poll, from `1` to `100`. (default: `10`) |
 
 Click on **Continue**, then **Run** node.
 
@@ -334,7 +334,7 @@ Click on **Continue**, then **Run** node.
 
 ##### Example Configuration
 
-<img src="/img/credentials/sage-300/sage-300-trigger-web-item-config.jpg" alt="Sage 300 Web Item Created or Updated - Example Configuration" width="700" />
+<img src="/img/credentials/sage-300/sage-300-trigger-web-item-config.jpg" alt="Sage 300 Web item created or updated - Example Configuration" width="700" />
 
 ---
 
@@ -378,15 +378,15 @@ An item record has over 100 fields. Map only the ones you need.
 
 ---
 
-#### Item Quantity on Hand Changed
+#### Item quantity on hand changed
 
-The **Item Quantity on Hand Changed** trigger fires when the stock of a web-store item changes at a warehouse. Any stock transaction can fire it — receipts, adjustments, shipments, and transfers. It fires **once for each item and warehouse** that changed, with the current quantity on hand.
+The **Item quantity on hand changed** trigger fires when the stock of a web-store item changes at a warehouse. Any stock transaction can fire it — receipts, adjustments, shipments, and transfers. It fires **once for each item and warehouse** that changed, with the current quantity on hand.
 
 ##### Select Credentials and Action Events
 
 Once you've configured your Sage 300 credential, select it from the dropdown and click **Continue**.
 
-<img src="/img/credentials/sage-300/sage-300-trigger-stock-select-credential.jpg" alt="appse ai Sage 300 Item Quantity on Hand Changed - Select Credentials and Action Events" width="700" />
+<img src="/img/credentials/sage-300/sage-300-trigger-stock-select-credential.jpg" alt="appse ai Sage 300 Item quantity on hand changed - Select Credentials and Action Events" width="700" />
 
 ---
 
@@ -395,7 +395,7 @@ Once you've configured your Sage 300 credential, select it from the dropdown and
 | Field | Description |
 |-------|-------------|
 | Fetch stock changes since | The date to start from on the first poll. (e.g., `2026-12-01`) Leave blank to start from today. |
-| Page Size | Stock changes to fetch per poll, from `1` to `100`. (default: `10`) |
+| Page size | Stock changes to fetch per poll, from `1` to `100`. (default: `10`) |
 | Warehouses | Optional. Warehouse codes separated by commas, for example `1,2`. Leave blank for every warehouse. |
 
 :::note
@@ -408,7 +408,7 @@ Click on **Continue**, then **Run** node.
 
 ##### Example Configuration
 
-<img src="/img/credentials/sage-300/sage-300-trigger-stock-config.jpg" alt="Sage 300 Item Quantity on Hand Changed - Example Configuration" width="700" />
+<img src="/img/credentials/sage-300/sage-300-trigger-stock-config.jpg" alt="Sage 300 Item quantity on hand changed - Example Configuration" width="700" />
 
 ---
 
@@ -446,15 +446,15 @@ Stock has no single Web API field for quantity, so this trigger returns database
 
 ---
 
-#### Order Created or Updated
+#### Order created or updated
 
-The **Order Created or Updated** trigger fires when a sales order that holds another app's order ID is created or changed in Sage 300. Use it to send order status back to your online store, marketplace, or EDI partner. It returns the whole order with its lines.
+The **Order created or updated** trigger fires when a sales order that holds another app's order ID is created or changed in Sage 300. Use it to send order status back to your online store, marketplace, or EDI partner. It returns the whole order with its lines.
 
 ##### Select Credentials and Action Events
 
 Once you've configured your Sage 300 credential, select it from the dropdown and click **Continue**.
 
-<img src="/img/credentials/sage-300/sage-300-trigger-order-select-credential.jpg" alt="appse ai Sage 300 Order Created or Updated - Select Credentials and Action Events" width="700" />
+<img src="/img/credentials/sage-300/sage-300-trigger-order-select-credential.jpg" alt="appse ai Sage 300 Order created or updated - Select Credentials and Action Events" width="700" />
 
 ---
 
@@ -463,7 +463,7 @@ Once you've configured your Sage 300 credential, select it from the dropdown and
 | Field | Description |
 |-------|-------------|
 | Fetch orders since | The date to start from on the first poll. (e.g., `2026-12-01`) Leave blank to start from today. |
-| Page Size | Orders to fetch per poll, from `1` to `100`. (default: `10`) |
+| Page size | Orders to fetch per poll, from `1` to `100`. (default: `10`) |
 
 Click on **Continue**, then **Run** node.
 
@@ -471,13 +471,13 @@ Click on **Continue**, then **Run** node.
 
 ##### Example Configuration
 
-<img src="/img/credentials/sage-300/sage-300-trigger-order-config.jpg" alt="Sage 300 Order Created or Updated - Example Configuration" width="700" />
+<img src="/img/credentials/sage-300/sage-300-trigger-order-config.jpg" alt="Sage 300 Order created or updated - Example Configuration" width="700" />
 
 ---
 
 ##### Which Orders Fire
 
-Only orders with a **Customer PO** (`PurchaseOrderNumber`). The **Create Sales Order** action stores your source system's order ID there, so orders created by appse ai fire the trigger. Orders keyed in by hand without a PO do not.
+Only orders with a **Customer PO** (`PurchaseOrderNumber`). The **Create sales order** action stores your source system's order ID there, so orders created by appse ai fire the trigger. Orders keyed in by hand without a PO do not.
 
 ---
 
@@ -519,15 +519,15 @@ An order record has over 400 fields. Map only the ones you need.
 
 ---
 
-#### Invoice Created or Updated
+#### Invoice created or updated
 
-The **Invoice Created or Updated** trigger fires when an invoice for another app's order is created or changed in Sage 300. Use it to send the invoice back to your store, a payment app, or the customer by email. It returns the whole invoice with its lines.
+The **Invoice created or updated** trigger fires when an invoice for another app's order is created or changed in Sage 300. Use it to send the invoice back to your store, a payment app, or the customer by email. It returns the whole invoice with its lines.
 
 ##### Select Credentials and Action Events
 
 Once you've configured your Sage 300 credential, select it from the dropdown and click **Continue**.
 
-<img src="/img/credentials/sage-300/sage-300-trigger-invoice-select-credential.jpg" alt="appse ai Sage 300 Invoice Created or Updated - Select Credentials and Action Events" width="700" />
+<img src="/img/credentials/sage-300/sage-300-trigger-invoice-select-credential.jpg" alt="appse ai Sage 300 Invoice created or updated - Select Credentials and Action Events" width="700" />
 
 ---
 
@@ -536,7 +536,7 @@ Once you've configured your Sage 300 credential, select it from the dropdown and
 | Field | Description |
 |-------|-------------|
 | Fetch invoices since | The date to start from on the first poll. (e.g., `2026-12-01`) Leave blank to start from today. |
-| Page Size | Invoices to fetch per poll, from `1` to `100`. (default: `10`) Keep it small — each invoice carries its lines. |
+| Page size | Invoices to fetch per poll, from `1` to `100`. (default: `10`) Keep it small — each invoice carries its lines. |
 
 Click on **Continue**, then **Run** node.
 
@@ -544,7 +544,7 @@ Click on **Continue**, then **Run** node.
 
 ##### Example Configuration
 
-<img src="/img/credentials/sage-300/sage-300-trigger-invoice-config.jpg" alt="Sage 300 Invoice Created or Updated - Example Configuration" width="700" />
+<img src="/img/credentials/sage-300/sage-300-trigger-invoice-config.jpg" alt="Sage 300 Invoice created or updated - Example Configuration" width="700" />
 
 ---
 
@@ -590,15 +590,15 @@ An invoice record has over 300 fields, including detail lines. Map only the ones
 
 ### Actions
 
-#### Search Records
+#### Search records
 
-The **Search Records** action returns a list of Sage 300 records of one type, narrowed with an OData filter.
+The **Search records** action returns a list of Sage 300 records of one type, narrowed with an OData filter.
 
 ##### Select Credentials and Action Events
 
 Select your configured Sage 300 credential from the dropdown and click **Continue**.
 
-<img src="/img/credentials/sage-300/sage-300-action-search-records-select-credential.jpg" alt="appse ai Sage 300 Search Records - Select Credentials and Action Events" width="700" />
+<img src="/img/credentials/sage-300/sage-300-action-search-records-select-credential.jpg" alt="appse ai Sage 300 Search records - Select Credentials and Action Events" width="700" />
 
 ---
 
@@ -606,25 +606,25 @@ Select your configured Sage 300 credential from the dropdown and click **Continu
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| Record Type | ✅ | **AR Customer** (`AR/ARCustomers`, default), **IC Item** (`IC/ICItems`), or **Sales Order** (`OE/OEOrders`). |
-| Filter Value | ✅ | OData `$filter` expression without the `$filter=` prefix. Text values go in single quotes. Field names are case-sensitive. |
+| Record type | ✅ | **AR Customer** (`AR/ARCustomers`, default), **IC Item** (`IC/ICItems`), or **Sales Order** (`OE/OEOrders`). |
+| Filter value | ✅ | OData `$filter` expression without the `$filter=` prefix. Text values go in single quotes. Field names are case-sensitive. |
 | Limit of records | ✅ | Maximum records to return. Defaults to `10`. |
 | Select fields to fetch | — | Comma-separated fields to return, e.g. `CustomerNumber,CustomerName`. Leave blank to return every field. |
 
 **Filter examples**
 
-| Record Type | Filter Value |
+| Record type | Filter value |
 |-------------|--------------|
 | AR Customer | `CustomerNumber eq '1200'` |
 | IC Item | `UnformattedItemNumber eq 'A1400G'` |
 | Sales Order | `PurchaseOrderNumber eq 'SO-10045'` |
 
 :::note
-**Record Type**, **Filter Value**, and **Limit of records** are mandatory. Always set **Select fields to fetch** on anything that runs often — a sales order has 412 fields and an item 106.
+**Record type**, **Filter value**, and **Limit of records** are mandatory. Always set **Select fields to fetch** on anything that runs often — a sales order has 412 fields and an item 106.
 :::
 
 :::tip
-Use this action before **Create Customer** or **Create Sales Order** to check whether the record already exists. Search a sales order by `PurchaseOrderNumber`, which holds your external order ID.
+Use this action before **Create customer** or **Create sales order** to check whether the record already exists. Search a sales order by `PurchaseOrderNumber`, which holds your external order ID.
 :::
 
 Click on **Continue**, then **Run** node.
@@ -635,12 +635,12 @@ Click on **Continue**, then **Run** node.
 
 | Field | Value |
 |-------|-------|
-| Record Type | Sales Order |
-| Filter Value | `PurchaseOrderNumber eq 'SO-10045'` |
+| Record type | Sales Order |
+| Filter value | `PurchaseOrderNumber eq 'SO-10045'` |
 | Limit of records | `10` |
 | Select fields to fetch | `OrderNumber,CustomerNumber,PurchaseOrderNumber` |
 
-<img src="/img/credentials/sage-300/sage-300-action-search-records-config.jpg" alt="Sage 300 Search Records - Example Configuration" width="700" />
+<img src="/img/credentials/sage-300/sage-300-action-search-records-config.jpg" alt="Sage 300 Search records - Example Configuration" width="700" />
 
 ---
 
@@ -662,15 +662,15 @@ An empty result (no match) returns no items.
 
 ---
 
-#### Create Customer
+#### Create customer
 
-The **Create Customer** action creates an A/R customer in your Sage 300 system, using `POST AR/ARCustomers`. Optional field values can be set in the same call.
+The **Create customer** action creates an A/R customer in your Sage 300 system, using `POST AR/ARCustomers`. Optional field values can be set in the same call.
 
 ##### Select Credentials and Action Events
 
 Select your configured Sage 300 credential from the dropdown and click **Continue**.
 
-<img src="/img/credentials/sage-300/sage-300-action-create-customer-select-credential.jpg" alt="appse ai Sage 300 Create Customer - Select Credentials and Action Events" width="700" />
+<img src="/img/credentials/sage-300/sage-300-action-create-customer-select-credential.jpg" alt="appse ai Sage 300 Create customer - Select Credentials and Action Events" width="700" />
 
 ---
 
@@ -678,42 +678,42 @@ Select your configured Sage 300 credential from the dropdown and click **Continu
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| Customer Number | ✅ | The unique customer code. Sage rejects the call if it already exists. It is the record key and **cannot be changed later**. |
-| Customer Name | ✅ | Full name as it should appear on documents. |
-| Customer Group Code | ✅ | The A/R customer group. Must already exist in Sage — it supplies account set, terms, and other defaults. |
-| Short Name | — | Leave blank and Sage derives one from the name. |
+| Customer number | ✅ | The unique customer code. Sage rejects the call if it already exists. It is the record key and **cannot be changed later**. |
+| Customer name | ✅ | Full name as it should appear on documents. |
+| Customer group code | ✅ | The A/R customer group. It supplies account set, terms, and other defaults. Pick from the list of groups in Sage, or type or map a code. |
+| Short name | — | Leave blank and Sage derives one from the name. |
 | Status | — | **Active** (default) or **Inactive**. |
-| Address Line 1–4 | — | Customer address lines. |
+| Address line 1–4 | — | Customer address lines. |
 | City | — | |
-| State / Province | — | |
-| Zip / Postal Code | — | |
+| State / province | — | |
+| Zip / postal code | — | |
 | Country | — | |
-| Contact Name | — | Primary contact. |
-| Phone Number | — | |
-| Fax Number | — | |
+| Contact name | — | Primary contact. |
+| Phone number | — | |
+| Fax number | — | |
 | Email | — | |
 | Website | — | |
-| Currency Code | — | For example `CAD` or `USD`. Settable only on a multicurrency company, and not changeable once documents exist. Leave blank to take the group's currency. |
-| Account Type | — | **Open Item** (default) keeps each invoice separate until paid. **Balance Forward** carries a running balance. |
-| Terms Code | — | Must already exist in Sage. Leave blank to inherit the group's terms. |
-| Territory Code | — | |
-| Price List Code | — | Default price list when the customer is put on an order. |
-| Credit Limit | — | In the customer's currency. Enforced only when **Check Credit Limit** is **Yes**. |
-| Check Credit Limit | — | **Yes** or **No**. |
-| Tax Group | — | Must already exist in Sage. Drives tax on every document for this customer. |
-| Salesperson | — | Primary salesperson code. |
+| Currency code | — | For example `CAD` or `USD`. Settable only on a multicurrency company, and not changeable once documents exist. Leave blank to take the group's currency. |
+| Account type | — | **Open Item** (default) keeps each invoice separate until paid. **Balance Forward** carries a running balance. |
+| Terms code | — | Pick from the list of terms in Sage, or type or map a code. Leave blank to inherit the group's terms. |
+| Territory code | — | |
+| Price list code | — | Default price list when the customer is put on an order. Pick from the I/C price lists in Sage, or type or map a code. |
+| Credit limit | — | In the customer's currency. Enforced only when **Check credit limit** is **Yes**. |
+| Check credit limit | — | **Yes** or **No**. |
+| Tax group | — | Must already exist in Sage. Drives tax on every document for this customer. |
+| Salesperson | — | Primary salesperson. Pick from the A/R salespersons in Sage, or type or map a code. |
 
-**Optional Fields — Repeatable Table**
+**Optional fields — Repeatable Table**
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| Optional Field | ✅ | Code of the Sage optional field, e.g. `EXTID`. Must already be set up in Sage for A/R customers, or the **whole call is rejected**. |
+| Optional field | ✅ | Code of the Sage optional field, e.g. `EXTID`. Must already be set up in Sage for A/R customers, or the **whole call is rejected**. |
 | Value | ✅ | The value to store, e.g. `CRM-4471`. |
 
 :::note
-**Customer Number**, **Customer Name**, and **Customer Group Code** are mandatory. All other fields are optional.
+**Customer number**, **Customer name**, and **Customer group code** are mandatory. All other fields are optional.
 
-Sage cannot filter on optional fields. If you need to find this customer again by an external ID, store that ID in a filterable field too. To avoid duplicates, run **Search Records** on `CustomerNumber` first.
+Sage cannot filter on optional fields. If you need to find this customer again by an external ID, store that ID in a filterable field too. To avoid duplicates, run **Search records** on `CustomerNumber` first.
 :::
 
 Click on **Continue**, then **Run** node.
@@ -724,13 +724,13 @@ Click on **Continue**, then **Run** node.
 
 | Field | Value |
 |-------|-------|
-| Customer Number | `WEB-1001` |
-| Customer Name | `Northwind Traders` |
-| Customer Group Code | `ECOM` |
+| Customer number | `WEB-1001` |
+| Customer name | `Northwind Traders` |
+| Customer group code | `ECOM` |
 | Email | `orders@northwind.example` |
-| Optional Fields | `EXTID` = `CRM-4471` |
+| Optional fields | `EXTID` = `CRM-4471` |
 
-<img src="/img/credentials/sage-300/sage-300-action-create-customer-config.jpg" alt="Sage 300 Create Customer - Example Configuration" width="700" />
+<img src="/img/credentials/sage-300/sage-300-action-create-customer-config.jpg" alt="Sage 300 Create customer - Example Configuration" width="700" />
 
 ---
 
@@ -750,15 +750,15 @@ Click on **Continue**, then **Run** node.
 
 ---
 
-#### Create Ship-To Address
+#### Update customer
 
-The **Create Ship-To Address** action adds a ship-to location to an existing A/R customer, using `POST AR/ARShipToLocations`. A customer can hold many ship-to addresses, each with its own code.
+The **Update customer** action changes an existing A/R customer, using `PATCH AR/ARCustomers`. **Only the fields you fill in are changed.** Every field you leave blank keeps its current value in Sage.
 
 ##### Select Credentials and Action Events
 
 Select your configured Sage 300 credential from the dropdown and click **Continue**.
 
-<img src="/img/credentials/sage-300/sage-300-action-create-ship-to-select-credential.jpg" alt="appse ai Sage 300 Create Ship-To Address - Select Credentials and Action Events" width="700" />
+<img src="/img/credentials/sage-300/sage-300-action-update-customer-select-credential.jpg" alt="appse ai Sage 300 Update customer - Select Credentials and Action Events" width="700" />
 
 ---
 
@@ -766,36 +766,42 @@ Select your configured Sage 300 credential from the dropdown and click **Continu
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| Customer Number | ✅ | The customer must already exist. Together with the location code it forms the address key — neither can be changed later. |
-| Ship-To Location Code | ✅ | Short code, unique **within the customer** (e.g., `WAREHOUSE`). Sage rejects a code the customer already has. |
-| Description | — | Name shown when picking a ship-to location. |
-| Status | — | **Active** (default) or **Inactive**. |
-| Primary Ship-To Address | — | **Yes** or **No**. **Yes** moves the primary flag off whichever address holds it now. |
-| Address Line 1–4 | — | Shipping address lines. |
+| Customer number | ✅ | Identifies the customer to change. It cannot be renamed. A number that does not exist returns `404`. |
+| Customer name | — | New name for the customer. |
+| Customer group code | — | Pick from the list of groups in Sage, or type or map a code. Changing the group does not alter documents already posted. |
+| Short name | — | Abbreviated name used for sorting and lookups. |
+| Status | — | **Active** or **Inactive**. **Inactive** stops new documents but leaves existing ones untouched. |
+| Address line 1–4 | — | Customer address lines. |
 | City | — | |
-| State / Province | — | |
-| Zip / Postal Code | — | |
+| State / province | — | |
+| Zip / postal code | — | |
 | Country | — | |
-| Contact Name | — | |
-| Phone Number | — | |
-| Fax Number | — | |
-| Email | — | Email for the location. |
-| Contact Email | — | Email of the named contact, when it differs from the location's. |
-| Contact Phone | — | |
-| Territory Code | — | |
-| Tax Group | — | Must already exist. Set it when the address is taxed differently from the customer's own — a different state or province usually means a different tax group. |
-| Salesperson | — | |
-| Price List Code | — | Used when this address is selected on an order. |
+| Contact name | — | Primary contact. |
+| Phone number | — | |
+| Fax number | — | |
+| Email | — | |
+| Website | — | |
+| Terms code | — | Pick from the list of terms in Sage, or type or map a code. |
+| Territory code | — | |
+| Price list code | — | Pick from the I/C price lists in Sage, or type or map a code. |
+| Credit limit | — | In the customer's currency. Enforced only when **Check credit limit** is **Yes**. |
+| Check credit limit | — | **Yes** or **No**. |
+| Tax group | — | Must already exist in Sage. Drives tax on every document for this customer. |
+| Salesperson | — | Pick from the A/R salespersons in Sage, or type or map a code. |
 
-**Optional Fields — Repeatable Table**
+**Optional fields — Repeatable Table**
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| Optional Field | ✅ | Code of the Sage optional field. Must already be set up in Sage for ship-to locations, or the **whole call is rejected**. |
+| Optional field | ✅ | Code of the Sage optional field. Must already be set up in Sage for A/R customers, or the **whole call is rejected**. |
 | Value | ✅ | The value to store. |
 
 :::note
-**Customer Number** and **Ship-To Location Code** are mandatory. All other fields are optional.
+**Customer number** is mandatory. All other fields are optional.
+:::
+
+:::caution
+A blank field is left unchanged. You cannot clear a value by leaving it empty. The update overwrites whatever is in Sage at that moment, with no check for edits made by someone else in between.
 :::
 
 Click on **Continue**, then **Run** node.
@@ -806,13 +812,95 @@ Click on **Continue**, then **Run** node.
 
 | Field | Value |
 |-------|-------|
-| Customer Number | `WEB-1001` |
-| Ship-To Location Code | `WAREHOUSE` |
+| Customer number | `WEB-1001` |
+| Email | `accounts@northwind.example` |
+| Status | Active |
+
+<img src="/img/credentials/sage-300/sage-300-action-update-customer-config.jpg" alt="Sage 300 Update customer - Example Configuration" width="700" />
+
+---
+
+##### Output
+
+Only `Email` changes in this example. The other fields keep their values.
+
+```json
+[
+  {
+    "CustomerNumber": "WEB-1001",
+    "CustomerName": "Northwind Traders",
+    "GroupCode": "ECOM",
+    "Status": "Active",
+    "Email": "accounts@northwind.example"
+  }
+]
+```
+
+---
+
+#### Create ship-to address
+
+The **Create ship-to address** action adds a ship-to location to an existing A/R customer, using `POST AR/ARShipToLocations`. A customer can hold many ship-to addresses, each with its own code.
+
+##### Select Credentials and Action Events
+
+Select your configured Sage 300 credential from the dropdown and click **Continue**.
+
+<img src="/img/credentials/sage-300/sage-300-action-create-ship-to-select-credential.jpg" alt="appse ai Sage 300 Create ship-to address - Select Credentials and Action Events" width="700" />
+
+---
+
+##### Configuration Fields
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| Customer number | ✅ | The customer must already exist. Together with the location code it forms the address key — neither can be changed later. |
+| Ship-to location code | ✅ | Short code, unique **within the customer** (e.g., `WAREHOUSE`). Sage rejects a code the customer already has. |
+| Description | — | Name shown when picking a ship-to location. |
+| Status | — | **Active** (default) or **Inactive**. |
+| Primary ship-to address | — | **Yes** or **No**. **Yes** moves the primary flag off whichever address holds it now. |
+| Address line 1–4 | — | Shipping address lines. |
+| City | — | |
+| State / province | — | |
+| Zip / postal code | — | |
+| Country | — | |
+| Contact name | — | |
+| Phone number | — | |
+| Fax number | — | |
+| Email | — | Email for the location. |
+| Contact email | — | Email of the named contact, when it differs from the location's. |
+| Contact phone | — | |
+| Territory code | — | |
+| Tax group | — | Must already exist. Set it when the address is taxed differently from the customer's own — a different state or province usually means a different tax group. |
+| Salesperson | — | |
+| Price list code | — | Used when this address is selected on an order. |
+
+**Optional fields — Repeatable Table**
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| Optional field | ✅ | Code of the Sage optional field. Must already be set up in Sage for ship-to locations, or the **whole call is rejected**. |
+| Value | ✅ | The value to store. |
+
+:::note
+**Customer number** and **Ship-to location code** are mandatory. All other fields are optional.
+:::
+
+Click on **Continue**, then **Run** node.
+
+---
+
+##### Example Configuration
+
+| Field | Value |
+|-------|-------|
+| Customer number | `WEB-1001` |
+| Ship-to location code | `WAREHOUSE` |
 | Description | `Main Warehouse` |
 | City | `Toronto` |
-| Primary Ship-To Address | Yes |
+| Primary ship-to address | Yes |
 
-<img src="/img/credentials/sage-300/sage-300-action-create-ship-to-config.jpg" alt="Sage 300 Create Ship-To Address - Example Configuration" width="700" />
+<img src="/img/credentials/sage-300/sage-300-action-create-ship-to-config.jpg" alt="Sage 300 Create ship-to address - Example Configuration" width="700" />
 
 ---
 
@@ -833,15 +921,102 @@ Click on **Continue**, then **Run** node.
 
 ---
 
-#### Create Sales Order
+#### Update ship-to address
 
-The **Create Sales Order** action creates an O/E sales order in your Sage 300 system, with its lines and optional fields in the same call, using `POST OE/OEOrders`. Sage returns the order number it assigned.
+The **Update ship-to address** action changes an existing ship-to location on an A/R customer, using `PATCH AR/ARShipToLocations`. **Only the fields you fill in are changed.** Every field you leave blank keeps its current value in Sage.
 
 ##### Select Credentials and Action Events
 
 Select your configured Sage 300 credential from the dropdown and click **Continue**.
 
-<img src="/img/credentials/sage-300/sage-300-action-create-sales-order-select-credential.jpg" alt="appse ai Sage 300 Create Sales Order - Select Credentials and Action Events" width="700" />
+<img src="/img/credentials/sage-300/sage-300-action-update-ship-to-select-credential.jpg" alt="appse ai Sage 300 Update ship-to address - Select Credentials and Action Events" width="700" />
+
+---
+
+##### Configuration Fields
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| Customer number | ✅ | Part of the address key, so it cannot be changed. To move an address to another customer, create it there instead. |
+| Ship-to location code | ✅ | Also part of the key. If the customer and code do not match an existing address, Sage returns `404`. |
+| Description | — | Name shown when picking a ship-to location. |
+| Status | — | **Active** or **Inactive**. |
+| Primary ship-to address | — | **Yes** or **No**. **Yes** moves the primary flag off whichever address holds it now. |
+| Address line 1–4 | — | Shipping address lines. |
+| City | — | |
+| State / province | — | |
+| Zip / postal code | — | |
+| Country | — | |
+| Contact name | — | |
+| Phone number | — | |
+| Fax number | — | |
+| Email | — | Email for the location. |
+| Contact email | — | Email of the named contact, when it differs from the location's. |
+| Contact phone | — | |
+| Territory code | — | |
+| Tax group | — | Must already exist. Check it when the address moves to a different state or province, because the tax group drives tax on orders to this address. |
+| Salesperson | — | |
+| Price list code | — | Used when this address is selected on an order. |
+
+**Optional fields — Repeatable Table**
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| Optional field | ✅ | Code of the Sage optional field. Must already be set up in Sage for ship-to locations, or the **whole call is rejected**. |
+| Value | ✅ | The value to store. |
+
+:::note
+**Customer number** and **Ship-to location code** are mandatory. All other fields are optional.
+:::
+
+:::caution
+A blank field is left unchanged. You cannot clear a value by leaving it empty. The update overwrites whatever is in Sage at that moment, with no check for edits made by someone else in between.
+:::
+
+Click on **Continue**, then **Run** node.
+
+---
+
+##### Example Configuration
+
+| Field | Value |
+|-------|-------|
+| Customer number | `WEB-1001` |
+| Ship-to location code | `WAREHOUSE` |
+| City | `Ottawa` |
+
+<img src="/img/credentials/sage-300/sage-300-action-update-ship-to-config.jpg" alt="Sage 300 Update ship-to address - Example Configuration" width="700" />
+
+---
+
+##### Output
+
+Only `City` changes in this example. The other fields keep their values.
+
+```json
+[
+  {
+    "CustomerNumber": "WEB-1001",
+    "ShipToLocationKey": "WAREHOUSE",
+    "Description": "Main Warehouse",
+    "Status": "Active",
+    "City": "Ottawa",
+    "PrimaryShipToIndicator": "Yes"
+  }
+]
+```
+
+---
+
+#### Create sales order
+
+The **Create sales order** action creates an O/E sales order in your Sage 300 system, with its lines and optional fields in the same call, using `POST OE/OEOrders`. Sage returns the order number it assigned.
+
+##### Select Credentials and Action Events
+
+Select your configured Sage 300 credential from the dropdown and click **Continue**.
+
+<img src="/img/credentials/sage-300/sage-300-action-create-sales-order-select-credential.jpg" alt="appse ai Sage 300 Create sales order - Select Credentials and Action Events" width="700" />
 
 ---
 
@@ -851,49 +1026,49 @@ Select your configured Sage 300 credential from the dropdown and click **Continu
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| Customer Number | ✅ | Must be an existing, active customer. Supplies defaults for terms, tax group, price list, and currency. |
-| Customer PO / External Order Number | — | The customer's own reference. **Put your source system's order ID here.** It is a native Sage field, so **Search Records** can filter on it. |
-| Order Date | — | Date only, `YYYY-MM-DD`. Blank uses the session date on the Sage server, which may not be your day. |
-| Expected Ship Date | — | Date only, `YYYY-MM-DD`. |
-| Order Type | — | **Active** (default), **Future**, **Standing**, or **Quote**. A quote does not commit stock. |
-| Ship-To Location Code | — | Must already exist on the customer. Blank uses the primary address. |
-| Default Warehouse Location | — | I/C location the lines ship from, unless a line sets its own. A wrong code puts the order on the wrong picking list. |
-| Default Price List | — | Blank uses the customer's price list. |
-| Terms Code | — | Blank inherits the customer's terms. |
-| Ship Via Code | — | Carrier or shipping method code. |
-| Tax Group | — | Blank inherits from the customer or ship-to. A wrong group silently changes the tax. |
+| Customer number | ✅ | Must be an existing, active customer. Supplies defaults for terms, tax group, price list, and currency. |
+| Customer PO / external order number | — | The customer's own reference. **Put your source system's order ID here.** It is a native Sage field, so **Search records** can filter on it. |
+| Order date | — | Date only, `YYYY-MM-DD`. Blank uses the session date on the Sage server, which may not be your day. |
+| Expected ship date | — | Date only, `YYYY-MM-DD`. |
+| Order type | — | **Active** (default), **Future**, **Standing**, or **Quote**. A quote does not commit stock. |
+| Ship-to location code | — | Must already exist on the customer. Blank uses the primary address. |
+| Default warehouse location | — | I/C location the lines ship from, unless a line sets its own. A wrong code puts the order on the wrong picking list. |
+| Default price list | — | Blank uses the customer's price list. |
+| Terms code | — | Blank inherits the customer's terms. |
+| Ship via code | — | Carrier or shipping method code. |
+| Tax group | — | Blank inherits from the customer or ship-to. A wrong group silently changes the tax. |
 | Salesperson | — | Primary salesperson credited. |
-| On Hold | — | Create the order on hold until released. Default `false`. Useful for payment or credit review. |
+| On hold | — | Create the order on hold until released. Default `false`. Useful for payment or credit review. |
 
-**Order Lines — Repeatable Table**
+**Order lines — Repeatable Table**
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| Item Number | ✅ | Use the **formatted** number with separators, e.g. `A1-103-0`. |
+| Item number | ✅ | Use the **formatted** number with separators, e.g. `A1-103-0`. |
 | Quantity | ✅ | Units to order. |
-| Unit of Measure | — | e.g. `EA`. Must be a unit defined for the item, or the line is rejected. |
-| Unit Price | — | Leave blank to let Sage price from the price list. |
-| Warehouse Location | — | Blank uses the order's default location. |
+| Unit of measure | — | e.g. `EA`. Must be a unit defined for the item, or the line is rejected. |
+| Unit price | — | Leave blank to let Sage price from the price list. |
+| Warehouse location | — | Blank uses the order's default location. |
 | Description | — | Overrides the item description on this line. |
-| Discount Percent | — | Line discount as a percentage. |
-| Price List | — | Blank uses the order's default price list. |
-| Line Number | — | Blank and Sage numbers lines in the order sent. |
+| Discount percent | — | Line discount as a percentage. |
+| Price list | — | Blank uses the order's default price list. |
+| Line number | — | Blank and Sage numbers lines in the order sent. |
 
-**Optional Fields — Repeatable Table**
+**Optional fields — Repeatable Table**
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| Optional Field | ✅ | Code of the Sage optional field, e.g. `SOURCE`. Must already be set up for O/E orders, or the **whole call is rejected**. |
+| Optional field | ✅ | Code of the Sage optional field, e.g. `SOURCE`. Must already be set up for O/E orders, or the **whole call is rejected**. |
 | Value | ✅ | The value to store, e.g. `WEBSHOP`. |
 
 :::note
-**Customer Number**, at least one **Order Line**, and each line's **Item Number** and **Quantity** are mandatory.
+**Customer number**, at least one row in **Order lines**, and each line's **Item number** and **Quantity** are mandatory.
 
-Use optional fields only for data you read back. Anything you need to search on belongs in **Customer PO / External Order Number**.
+Use optional fields only for data you read back. Anything you need to search on belongs in **Customer PO / external order number**.
 :::
 
 :::tip
-An order with a **Customer PO / External Order Number** fires the **Order Created or Updated** trigger when it changes in Sage 300. Fill it in if you want order status to flow back to your source system.
+An order with a **Customer PO / external order number** fires the **Order created or updated** trigger when it changes in Sage 300. Fill it in if you want order status to flow back to your source system.
 :::
 
 :::important
@@ -908,12 +1083,12 @@ Click on **Continue**, then **Run** node.
 
 | Field | Value |
 |-------|-------|
-| Customer Number | `WEB-1001` |
-| Customer PO / External Order Number | `SO-10045` |
-| Order Date | `2026-12-01` |
-| Order Lines | `A1-103-0`, quantity `2`, unit `EA`, unit price `19.99` |
+| Customer number | `WEB-1001` |
+| Customer PO / external order number | `SO-10045` |
+| Order date | `2026-12-01` |
+| Order lines | `A1-103-0`, quantity `2`, unit `EA`, unit price `19.99` |
 
-<img src="/img/credentials/sage-300/sage-300-action-create-sales-order-config.jpg" alt="Sage 300 Create Sales Order - Example Configuration" width="700" />
+<img src="/img/credentials/sage-300/sage-300-action-create-sales-order-config.jpg" alt="Sage 300 Create sales order - Example Configuration" width="700" />
 
 ---
 
@@ -963,9 +1138,9 @@ A failed call can originate from four layers:
 - On an update or lookup, the record key does not exist.
 
 **If a trigger fails but the credential saved:**
-- **Limit must be between 1 and 100** — set **Page Size** inside that range.
+- **Limit must be between 1 and 100** — set **Page size** inside that range.
 - **Invalid since_from** — **Fetch … since** must be a date (`2026-12-01`) or a saved 16-digit cursor.
-- **Database query failed** — SQL Server rejected the query, for example on a timeout. Try a smaller **Page Size**.
+- **Database query failed** — SQL Server rejected the query, for example on a timeout. Try a smaller **Page size**.
 - A Web API read error stops the poll. The cursor is not saved, so the next poll retries the same page.
 
 **If a create call is rejected:**
@@ -983,10 +1158,10 @@ A failed call can originate from four layers:
 - **Orders and invoices need a Customer PO.** The order and invoice triggers fire only for records that carry a Customer PO. Invoices must also have an invoice subtotal of `0`.
 - **Stock filter is by warehouse only.** To filter by item, filter in your workflow.
 - **Dates are UTC.** A date typed into **Fetch … since** starts at the start of that day in UTC.
-- **Page Size is 1 to 100.** Each page costs one Web API call for every 10 records, and the whole poll must finish within the gateway's 110 seconds.
+- **Page size is 1 to 100.** Each page costs one Web API call for every 10 records, and the whole poll must finish within the gateway's 110 seconds.
 - **Sales orders are create-only.** No update, no delete. Invoices are read-only.
-- **No `$orderby`, no `$expand`.** Search Records supports only `$filter`, `$select`, and `$top`.
-- **Optional fields cannot be filtered.** Search Records cannot filter on them. Store external IDs in native fields — `PurchaseOrderNumber` on orders and invoices.
+- **No `$orderby`, no `$expand`.** Search records supports only `$filter`, `$select`, and `$top`.
+- **Optional fields cannot be filtered.** Search records cannot filter on them. Store external IDs in native fields — `PurchaseOrderNumber` on orders and invoices.
 - **Keys cannot be changed.** Customer number, item number, and the customer-plus-location pair identify the record.
 - **Wide records.** A sales order has 412 fields, an invoice 345, and an item 106. Use **Select fields to fetch** wherever you can.
 - **Agent required.** The on-premises agent must be online for every call, including saving the credential. The agent accepts the self-signed TLS certificates common on internal Sage servers. Database traffic is encrypted, but the server certificate is not checked.
