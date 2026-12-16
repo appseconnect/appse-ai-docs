@@ -19,7 +19,10 @@ Before you begin, confirm the following are in place.
 
 Sage 300 normally runs inside your own network with no public access, so every call goes through an **on-premises agent** — a locally installed connector that bridges your Sage 300 environment and appse ai.
 
-- The **on-premises agent** is installed and **online**, with the `sage300` plugin.
+- The **on-premises agent** is installed and service **appseai agent** should be running.
+
+<img src="/img/credentials/sage-300/on-prem-service.jpg" alt="on prem service" width="700" />
+
 - The **on-premises agent** machine can reach the Sage 300 Web API server.
 - The **on-premises agent** machine can reach the SQL Server that stores your Sage 300 company data.
 
@@ -27,7 +30,7 @@ If you have not set up an On-Prem Connector yet, follow the [On-Prem Connector s
 
 ### Sage 300 access
 
-- A Sage 300 user with Web API access to the **AR** (Accounts Receivable), **IC** (Inventory Control), and **OE** (Order Entry) modules. We recommend a dedicated integration user.
+- A Sage 300 user with Web API access to the **AR** (Accounts Receivable), **CS** (Common Services), **IC** (Inventory Control), and **OE** (Order Entry) modules. We recommend a dedicated integration user.
 - A **read-only SQL Server login** for the company database, created by your database administrator. This is not your Sage 300 user.
 
 :::info[Why a database connection?]
@@ -116,8 +119,6 @@ A wrong Company ID that still exists **will not fail validation**. appse ai will
 3. Copy the **Server Name** — you will paste it into **Database server**.
 4. Copy the **Database Name** — you will paste it into **Database name**. It is often the same as the Company ID, but not always.
 
-<img src="/img/credentials/sage-300/sage-300-cred-database-setup.jpg" alt="appse ai Sage 300 Database Setup - Server Name and Database Name" width="700" />
-
 > **Example**: Database server `ITSL-SAGE`, Database name `SAGE`
 
 - If the server has an instance name, write it as `ITSL-SAGE\SQLEXPRESS`.
@@ -159,14 +160,19 @@ Database access is read-only. The login is a SQL Server login, not a Windows sig
 
    > **Example**: `ADMIN`
 
+      <img src="/img/credentials/sage-300/sage-300-cred-webapi-setup.jpg" alt="appse ai Sage 300 Database Setup - Server Name and Database Name" width="700" />
+
 6. **Enter the database details**
    - **Database server** and **Database name** — from Step 3.
    - **Database user name** and **Database password** — from Step 4. The password is stored encrypted.
 
+   <img src="/img/credentials/sage-300/sage-300-cred-database-setup.jpg" alt="appse ai Sage 300 Database Setup - Server Name and Database Name" width="700" />
+
 7. **Save the configuration**  
-   Click **Save**. appse ai asks the **on-premises agent** to run two checks:
+   Click **Save**.
+    <!-- appse ai asks the **on-premises agent** to run two checks:
    1. `GET CS/CSCompanyProfile` on the Web API. This checks that the host is reachable, the tenant and company are valid, and the user name and password work.
-   2. A sign-in to the company database, reading one row of the company profile table. This checks the database login.
+   2. A sign-in to the company database, reading one row of the company profile table. This checks the database login. -->
 
 8. **Confirmation**  
    If both checks pass, your credential shows a "✓" icon and you can use it in your workflows.
