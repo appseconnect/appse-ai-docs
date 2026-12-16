@@ -80,6 +80,7 @@ The Dynamics 365 Finance and Operations integration currently supports the follo
 
 | Trigger | Description |
 | --- | --- |
+| **Inventory updated** | Fetches records when an item's inventory changes in D365 F&O, returning the item number, legal entity, and change time for each changed item. Requires **Since From** and **DataAreaId** (the legal entity); **ItemId** is optional and limits the trigger to one item. Requires the AEC extension to be installed in D365 F&O. |
 | **New contacts created** | Fetches data records when new contacts are created in D365 F&O. |
 | **New customers created** | Fetches data records when new customer accounts are created in D365 F&O. |
 | **New Orders created** | Fetches data records when new sales orders are created in D365 F&O. |
