@@ -2932,6 +2932,7 @@ Click on **Continue**, then **Run** the node.
   - [Search for a record by custom ID](#search-for-a-record-by-custom-id)
 - **Tags**
   - [Search records by tag](#search-records-by-tag)
+  - [Add tags](#add-tags)
 - **Payouts**
   - [Get Payouts by Status](#get-payouts-by-status)
   - [Get Payout Balance Transactions](#get-payout-balance-transactions)
@@ -7367,6 +7368,71 @@ Click on **Continue**, then click **Run** node.
   }
 ]
 ```
+
+---
+
+#### Add tags
+
+Add tags action adds one or more tags to an existing Shopify record. Tags already on the record are kept.
+
+Supported record types: Orders, Draft Orders, Customers and Products.
+
+##### Select Credentials and Action Events
+
+<img src="/img/credentials/shopify/C-ADDTAGS.png" alt="Shopify Add tags action configuration" width="700"  />
+
+Click on **Continue** button.
+
+---
+
+##### Configuration Fields
+
+| Field     | Description                                                                                                                     |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Record ID | The full Shopify ID of the order, draft order, customer or product to tag, not just the number. (e.g., "gid://shopify/Order/1234567890") |
+| Tags      | The tags to add to the record. Enter one tag per item. (e.g., "new")                                                            |
+
+Use the Record ID format that matches the record type:
+
+| Record Type | Record ID Format                    |
+| ----------- | ----------------------------------- |
+| Order       | `gid://shopify/Order/<id>`          |
+| Draft Order | `gid://shopify/DraftOrder/<id>`     |
+| Customer    | `gid://shopify/Customer/<id>`       |
+| Product     | `gid://shopify/Product/<id>`        |
+
+:::note
+Existing tags are not removed or replaced. If a tag is already on the record, it is not added again.
+:::
+
+Click on **Continue**, then click **Run** node.
+
+---
+
+##### Example Configuration
+
+<img src="/img/credentials/shopify/AC-ADDTAGS.png" alt="Shopify Add tags action example configuration" width="700"  />
+
+---
+
+##### Result
+
+```json
+[
+  {
+    "node": {
+      "id": "gid://shopify/Order/1234567890",
+      "name": "#1001",
+      "tags": ["new", "priority"]
+    },
+    "userErrors": []
+  }
+]
+```
+
+:::note
+The fields returned under `node` depend on the record type: orders and draft orders return `name`, customers return `displayName`, and products return `title`. If Shopify rejects the request, the reason is returned in `userErrors`.
+:::
 
 ---
 
