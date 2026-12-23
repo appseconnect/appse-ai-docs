@@ -130,7 +130,7 @@ All triggers below are **polling-based** — appse ai periodically checks Amazon
 
 | Action                  | Description                                                                                                                                                                   |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Create report**       | Requests a new report. Amazon creates it asynchronously and returns a **Report ID**. Requires a **Report Type**, **Marketplace**, **Data Start Time**, and **Data End Time**. **Report Options** is optional.<br/><br/>**Report options (optional):** some report types accept extra options that change what the report contains. Add each option as a key and value. For example, for **FBA inventory ledger summary**, add `aggregateByLocation` with `FC` and `aggregatedByTimePeriod` with `WEEKLY`. Leave it unconfigured if the report type has no options. Check Amazon's official [report type values](https://developer-docs.amazon/sp-api/docs/report-type-values) documentation for the options each report type supports.<br/><br/>Use **Get Report** with the returned **Report ID** until the status is `DONE`, then use **Get report document** to retrieve its contents.<br/><br/>**Supported report types** (keep the date range within the limit shown):<ul><li>All orders by order date (`GET_FLAT_FILE_ALL_ORDERS_DATA_BY_ORDER_DATE_GENERAL`)</li><li>All orders by last update date (`GET_FLAT_FILE_ALL_ORDERS_DATA_BY_LAST_UPDATE_GENERAL`)</li><li>FBA inventory ledger detail (`GET_LEDGER_DETAIL_VIEW_DATA`, default)</li><li>FBA inventory ledger summary (`GET_LEDGER_SUMMARY_VIEW_DATA`): one calendar month, from the 1st to the last day of the month</li><li>FBA fulfilled shipments (`GET_AMAZON_FULFILLED_SHIPMENTS_DATA_GENERAL`): up to 1 month</li><li>Returns by return date (`GET_FLAT_FILE_RETURNS_DATA_BY_RETURN_DATE`): up to 60 days</li><li>Sales and traffic (`GET_SALES_AND_TRAFFIC_REPORT`)</li></ul>For the limits of report types with no limit shown, see Amazon's [report type values](https://developer-docs.amazon/sp-api/docs/report-type-values).<br/><br/>**Date and marketplace settings:**<ul><li>**Data Start Time** must be earlier than **Data End Time**, and neither can be in the future.</li><li>The date picker opens on the current time, so change it before you run the action.</li><li>The times are sent as UTC, with no time-zone conversion.</li><li>**Marketplace** defaults to United States (amazon.com).</li></ul> |
+| **Create report**       | Requests a new report. Amazon creates it asynchronously and returns a **Report ID**. Requires **Report type**, **Marketplace**, **Data start time**, and **Data end time**; **Report options** is optional. See [Create report](#create-report) below for the supported report types, date rules, and report options. |
 | **Get Report**          | Retrieves the details and status of a specific report. Requires a **Report ID**.                                                                                              |
 | **Get report document** | Retrieves the contents of a finished report and returns them as JSON rows, or as base64 text. Requires a **Report Document ID** and **Base64 output data**.<br/><br/>**Base64 output data** controls the output format:<ul><li>**No** (default): returns the report as JSON rows.</li><li>**Yes**: returns the report content as a base64 string in `content_base64`. The output also includes `report_document_id` (the document you requested) and `content_filetype` (the file type of the report, for example `txt`). Use this option when you need the raw file, for example to attach it to an email or upload it to storage.</li></ul> |
 
@@ -170,9 +170,42 @@ All triggers below are **polling-based** — appse ai periodically checks Amazon
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Get Financial Events**             | Retrieves financial events for a date range, for automated financial reporting and reconciliation. Requires **Posted After**, **Posted Before**, and a **Limit**.                                                                                                                                                                                                                                                    |
 | **Get financial events of an order** | Retrieves all financial events posted for a specific order. This includes shipment events (charges, fees, taxes, and promotions), refund events (returns and customer refunds), and other adjustments, chargebacks, and service fees where Amazon has posted them against the order. Requires an **Order ID** and **Max results per page**. For a breakdown of each transaction, use **Get financial transactions**. |
-| **Get financial transactions**       | Retrieves the financial transactions for an order, financial event group, or settlement, with each transaction broken down into item charges, shipping, taxes, promotions, fees, commissions, refunds, and other adjustments. Requires **Search by** (Order ID, Financial event group ID, or Settlement ID) and the matching **ID**. Marketplace and transaction status are optional filters.                        |
+| **Get financial transactions**       | Retrieves the financial transactions for an order, financial event group, or settlement, with each transaction broken down into item charges, shipping, taxes, promotions, fees, commissions, refunds, and other adjustments. Requires **Search by** (Order ID, Financial event group ID, or Settlement ID) and the matching **ID**. Marketplace and transaction status are optional filters.                    |
+
+### Create report
+
+Amazon creates the report asynchronously. Use **Get Report** with the returned **Report ID** until the status is `DONE`, then use **Get report document** to retrieve its contents.
+
+**Supported report types**
+
+Keep the date range between **Data start time** and **Data end time** within the limit for the report type.
+
+| Report type                    | Amazon report type value                               | Date range limit                                              |
+| ------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------- |
+| All orders by order date       | `GET_FLAT_FILE_ALL_ORDERS_DATA_BY_ORDER_DATE_GENERAL`  | See Amazon's report type values                               |
+| All orders by last update date | `GET_FLAT_FILE_ALL_ORDERS_DATA_BY_LAST_UPDATE_GENERAL` | See Amazon's report type values                               |
+| FBA inventory ledger detail    | `GET_LEDGER_DETAIL_VIEW_DATA` (default)                | See Amazon's report type values                               |
+| FBA inventory ledger summary   | `GET_LEDGER_SUMMARY_VIEW_DATA`                         | One calendar month, from the 1st to the last day of the month |
+| FBA fulfilled shipments        | `GET_AMAZON_FULFILLED_SHIPMENTS_DATA_GENERAL`          | Up to 1 month                                                 |
+| Returns by return date         | `GET_FLAT_FILE_RETURNS_DATA_BY_RETURN_DATE`            | Up to 60 days                                                 |
+| Sales and traffic              | `GET_SALES_AND_TRAFFIC_REPORT`                         | See Amazon's report type values                               |
+
+For the limits of report types with no limit shown, see Amazon's [report type values](https://developer-docs.amazon/sp-api/docs/report-type-values).
+
+**Date rules**
+
+- **Data start time** must be earlier than **Data end time**, and neither can be in the future.
+- The date picker opens on the current time, so change it before you run the action.
+- The times are sent as UTC, with no time-zone conversion.
+
+**Marketplace** defaults to United States (amazon.com).
+
+**Report options (optional)**
+
+Some report types accept extra options that change what the report contains. Add each option as a key and value. For example, for **FBA inventory ledger summary**, add `aggregateByLocation` with `FC` and `aggregatedByTimePeriod` with `WEEKLY`. Leave it unconfigured if the report type has no options. Check Amazon's official [report type values](https://developer-docs.amazon/sp-api/docs/report-type-values) documentation for the options each report type supports.
 
 ---
+
 
 ## Support
 
