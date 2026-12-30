@@ -3338,6 +3338,63 @@ Click on the **Continue** button, then **Run** the node.
 
 --------------------
 
+#### Update a sales opportunity
+
+**Update a Sales Opportunity** action modifies an existing sales opportunity in the SAP using the opportunity number (SequentialNo). It allows updating header details, stage information, expected value, and status.
+
+This action is commonly used to **move an opportunity to the next stage**, **revise the expected value or closing date**, **update remarks**, or **close won/lost deals**.
+
+:::note
+Only the fields provided will be updated. Fields left empty will remain unchanged in the sales opportunity.
+:::
+
+##### Select the Credential and Action Event
+
+Select the **SAP B1** credential, choose the **Update a sales opportunity** action event, then click on the **Continue** button.
+
+----------
+
+##### Configuration Fields
+
+| Field | Description |
+|------|-------------|
+| Sequential No | Enter the opportunity number of the record to be updated. (e.g., "90") |
+| Optional Document Fields
+Business Partner Code | Update the customer/business partner code. (e.g., "BC6129916") |
+| Opportunity Name | Update the name of the opportunity. (e.g., "OPPO TEST 22 - Revised") |
+| Start Date | Update the opportunity start date. (e.g., "2026-04-14") |
+| Predicted Closing Date | Update the expected closing date. (e.g., "2026-04-28") |
+| Contact Person Code | Identifier of the contact person. (e.g., "134") |
+| Maximum Local Total | Revised maximum value of the opportunity. (e.g., "750") |
+| Status | Update the opportunity status. (e.g., "sos_Open") |
+| Remarks | Additional notes or comments. (e.g., "Stage moved to negotiation") |
+| Sales Opportunity Lines (Optional)
+Line Number | Enter the line number of the stage to update. (e.g., "0") |
+| Stage Key | Update the stage of the opportunity. (e.g., "2") |
+| Start Date | Update the stage start date. (e.g., "2026-04-20") |
+| Closing Date | Update the expected closing date of the stage. (e.g., "2026-04-28") |
+| Maximum Local Total | Revised maximum value for the stage. (e.g., "750") |
+
+:::note
+Ensure the correct Sequential No is used to avoid modifying the wrong sales opportunity. To update an existing stage, pass its Line Number; omitting the Line Number adds a new stage line.
+:::
+
+Click on the **Continue** button, then **Run** the node.
+
+------------
+
+##### Result
+
+```json
+[
+  {
+    "value": ""
+  }
+]
+```
+
+--------------------
+
 ### Purchase Order Action
 
 #### Create Purchase Order
